@@ -18,7 +18,7 @@ The progress of each step in [TODO.md](TODO.md). Update this file in the same ch
 | Item                                      | Status | Notes                                   |
 |-------------------------------------------|--------|-----------------------------------------|
 | Concept and architecture documents        | `Done` | Later decisions are updated as they come. |
-| [Dev container](development.md)           | `Done` | Merged in #4.                           |
+| [Dev container](development.md#dev-container) | `Done` | Merged in #4. Since 2026-11-29 the shared build container `ghcr.io/drehtuer/android`, which CI builds in too. |
 | [Documentation site](development.md#documentation-site) | `Done` | Built with Jekyll and published to GitHub Pages on every release. |
 | [Releases](development.md#releases) | `Done` | Signed release APK built and published from a version tag. Pre-releases: [0.1.0](https://github.com/drehtuer/NextAlarmApp/releases/tag/v0.1.0) on 2026-11-07, [0.2.0](https://github.com/drehtuer/NextAlarmApp/releases/tag/v0.2.0) (Sync now, security fixes) on 2026-11-08, [0.3.0](https://github.com/drehtuer/NextAlarmApp/releases/tag/v0.3.0) (answers to the open questions, weather, greeting by the time of day) on 2026-11-21. Certificate SHA-256 `6aa7a127…be73210d`. |
 | [Dependency updates and security](development.md#dependency-updates-and-security) | `Done` | Renovate (from 2026-11-29, replacing Dependabot's version updates), Dependabot alerts, CodeQL, OpenSSF Scorecard, [security policy](SECURITY.md). |
