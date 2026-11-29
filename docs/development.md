@@ -2,34 +2,47 @@
 
 ## Dev container
 
-The repository contains a [dev container](https://containers.dev/) in `.devcontainer/` with everything needed to
-build the app and run the unit tests:
+The [dev container](https://containers.dev/) in `.devcontainer/` uses the shared Android build container
+`ghcr.io/drehtuer/android` from [BuildContainers](https://github.com/drehtuer/BuildContainers), pinned by digest. CI
+builds in the very same image (see [Continuous integration](#continuous-integration-and-sonarcloud)), so a failing CI
+build can be reproduced in the dev container with the same command.
 
-| Component                | Version                                                   |
-|--------------------------|-----------------------------------------------------------|
-| Base image               | `mcr.microsoft.com/devcontainers/base:ubuntu-24.04`       |
-| JDK                      | OpenJDK 21 (headless)                                     |
-| Android command-line tools | 23.0 (`sdkmanager`)                                     |
-| Android SDK platform     | `platforms;android-37.0` (Android 17)                     |
-| Android build tools      | 37.0.0                                                    |
-| Android platform tools   | latest at image build time (`adb`)                        |
-| GitHub CLI               | latest, via dev container feature                         |
+| Component                  | Version                                                              |
+|----------------------------|----------------------------------------------------------------------|
+| Base image                 | Ubuntu 26.04                                                         |
+| JDK                        | OpenJDK 21 (`/usr/lib/jvm/java-21-openjdk-amd64`)                    |
+| Android SDK platforms      | 37.0 (the one this app compiles with), 37.1, 37.2                    |
+| Android build tools        | 37.0.0 (this app), 36.0.0                                            |
+| Android platform tools     | latest at image build time (`adb`)                                   |
+| Also                       | git, GitHub CLI, Node.js, Docker CLI                                 |
 
-The SDK licenses are accepted during the image build, and `ANDROID_HOME` (`/opt/android-sdk`) is writable by the
-container user, so the Android Gradle plugin can download further SDK packages itself. Gradle is not installed in
-the image: the project uses the Gradle wrapper. The Gradle cache (`~/.gradle`) is a named Docker volume
-(`nextalarm-gradle-cache`), so dependencies survive a rebuild of the container.
+What exactly is in the image, and how it is kept up to date, is described in the
+[BuildContainers README](https://github.com/drehtuer/BuildContainers#readme). In short:
 
-VS Code extensions installed in the container: Claude Code, Kotlin, Gradle, Mermaid preview for Markdown and
-EditorConfig.
+- The container user is `builder`. The dev container CLI gives it the host user's UID, so files in the workspace
+  belong to the host user.
+- The SDK licences are accepted and the SDK is writable, so the Android Gradle plugin can download further SDK
+  packages itself; they last until the container is rebuilt. Gradle is not installed: the project uses the wrapper.
+- The Gradle cache (`~/.gradle`) and `~/.android` are the named volumes `gradle-cache` and `android-user`, which all
+  repositories using the build containers share, so dependencies are downloaded once and survive a rebuild.
 
-To use it, open the repository in VS Code and choose **Dev Containers: Reopen in Container**.
+VS Code extensions installed in the container: Kotlin, Gradle, Mermaid preview for Markdown and EditorConfig.
+
+To use it, open the repository in VS Code and choose **Dev Containers: Reopen in Container**. To build from the host
+(for example from Claude Code running there), use the [dev container CLI](https://github.com/devcontainers/cli):
+
+```bash
+devcontainer up   --workspace-folder .
+devcontainer exec --workspace-folder . ./gradlew coverageReports :app:assembleDebug
+```
 
 ### Updating SDK versions
 
-The versions are build arguments at the top of `.devcontainer/Dockerfile`. The available packages, download
-names and SHA-1 checksums are listed in Google's repository index
-`https://dl.google.com/android/repository/repository2-3.xml`. After changing them, rebuild the container.
+The SDK packages come with the image. `compileSdk` and `buildToolsVersion` in `app/build.gradle.kts` and
+`data/build.gradle.kts` choose among them. A version the image does not have yet is downloaded by the Android Gradle
+plugin on first use, in the dev container and in CI alike; add it to the image in
+[BuildContainers](https://github.com/drehtuer/BuildContainers) (`ANDROID_PACKAGES` in `images/android/Dockerfile`), so
+it is not downloaded on every CI run, and update the digest here once it is published.
 
 ## Building and testing
 
@@ -79,7 +92,9 @@ SonarCloud can only import coverage from a CI analysis, so this needs two settin
 2. In SonarCloud, generate a token under **My Account → Security**, and store it in GitHub as the repository secret
    `SONAR_TOKEN` under **Settings → Secrets and variables → Actions**.
 
-The SDK versions in the workflow must match those in `.devcontainer/Dockerfile`.
+The job runs in the build container (`container:` with the same image and digest as the dev container), so there is
+nothing to keep in line between the two. Java takes its home directory from the container's user database
+(`/home/builder`), not from `$HOME`, so the workflows set `GRADLE_USER_HOME` and cache Robolectric's download there.
 
 Findings that are wrong for this project are ignored in the `sonar` block of `build.gradle.kts`, each with its reason,
 rather than in SonarCloud, so that the decision is reviewed with the code:
@@ -93,7 +108,7 @@ rather than in SonarCloud, so that the decision is reviewed with the code:
 
 | What | Where | What it does |
 | --- | --- | --- |
-| Renovate updates | `renovate.json5` | Weekly pull requests for Gradle dependencies, the Gradle wrapper and GitHub Actions, monthly ones for the dev container's base image and features, opened early on Monday. A release is only proposed after 14 days. Minor and patch updates of Gradle dependencies come in one pull request, the actions in another. The Dependency Dashboard issue lists everything that is waiting. Runs from the [Renovate app](https://github.com/apps/renovate). |
+| Renovate updates | `renovate.json5` | Weekly pull requests for Gradle dependencies, the Gradle wrapper, GitHub Actions and the build container, opened early on Monday. A release is only proposed after 14 days, except for the build container, which is our own image. Minor and patch updates of Gradle dependencies come in one pull request, the actions in another, and a new build container digest in a third, which moves the dev container and all workflows at once. The Dependency Dashboard issue lists everything that is waiting. Runs from the [Renovate app](https://github.com/apps/renovate). |
 | Dependabot alerts and security updates | Repository settings | Alerts for dependencies with a known vulnerability, and pull requests that fix them. |
 | Dependency submission | `.github/workflows/dependency-submission.yml` | On every push to `main`, sends the resolved Gradle dependencies to GitHub's dependency graph, which cannot read them from the build files. The alerts for Gradle dependencies depend on it. |
 | CodeQL | `.github/workflows/codeql.yml` | Code scanning with the security and quality queries, for the Kotlin code and the workflows, on pull requests, on `main` and weekly. Findings are under **Security → Code scanning**. |
@@ -115,9 +130,8 @@ Renovate leaves `.github/workflows/claude-review.yml` alone, because it is gener
 [ansible-github](https://github.com/drehtuer/ansible-github) playbook and the next run would revert any change; its
 actions are updated in the playbook's template.
 
-The Android SDK versions in `.devcontainer/Dockerfile` and in the workflows, the JDK version in the workflows and the
-runner images are not updated by Renovate; see [Updating SDK versions](#updating-sdk-versions). Keep them in line in
-`build.yml`, `codeql.yml` and `dependency-submission.yml`.
+The JDK and the Android SDK packages come with the build container, so Renovate updates them by proposing its new
+digest; see [Updating SDK versions](#updating-sdk-versions).
 
 **Security floors for the build tools.** Alerts for libraries that only the build tools use (the Android Gradle plugin,
 lint, JaCoCo, KSP, Hilt) can't be fixed by a Renovate pull request, because no build file names them. `settings.gradle.kts`

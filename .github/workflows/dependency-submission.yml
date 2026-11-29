@@ -12,20 +12,16 @@ permissions:
 jobs:
   submit:
     runs-on: ubuntu-24.04
+    # The shared build container, the same image as .devcontainer/devcontainer.json (docs/development.md).
+    container:
+      image: ghcr.io/drehtuer/android:latest@sha256:bb40dd3da627c901231473110385d357cda3fe8ed7f3a108c7dfb4d2df5d3e07
+    env:
+      # Java takes its home directory from the user database (/home/builder), not from $HOME (/github/home), so
+      # Gradle's home is named here, where setup-gradle caches it too.
+      GRADLE_USER_HOME: /home/builder/.gradle
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: "21"
-
-      # The Android Gradle plugin needs the SDK to configure the project. Keep in line with build.yml.
-      - name: Install Android SDK packages
-        run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.0" "build-tools;37.0.0"
 
       - uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1

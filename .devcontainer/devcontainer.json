@@ -1,20 +1,19 @@
 {
+  // The shared Android build container, the same image (and digest) the CI jobs run in, so a CI failure can be
+  // reproduced here. See docs/development.md#development-container and
+  // https://github.com/drehtuer/BuildContainers. Renovate updates the digest here and in the workflows together.
   "name": "NextAlarm (Android)",
-  "build": {
-    "dockerfile": "Dockerfile"
-  },
-  "remoteUser": "vscode",
-  "features": {
-    "ghcr.io/devcontainers/features/github-cli:1": {}
-  },
+  "image": "ghcr.io/drehtuer/android:latest@sha256:bb40dd3da627c901231473110385d357cda3fe8ed7f3a108c7dfb4d2df5d3e07",
+  "remoteUser": "builder",
+  // Shared with the other repositories that use the build containers: one Gradle cache instead of one per repository.
   "mounts": [
-    "source=nextalarm-gradle-cache,target=/home/vscode/.gradle,type=volume"
+    "source=gradle-cache,target=/home/builder/.gradle,type=volume",
+    "source=android-user,target=/home/builder/.android,type=volume"
   ],
   "postCreateCommand": "java -version && sdkmanager --list_installed",
   "customizations": {
     "vscode": {
       "extensions": [
-        "anthropic.claude-code",
         "fwcd.kotlin",
         "vscjava.vscode-gradle",
         "bierner.markdown-mermaid",
