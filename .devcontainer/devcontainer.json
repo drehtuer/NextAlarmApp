@@ -3,7 +3,7 @@
   // reproduced here. See docs/development.md#development-container and
   // https://github.com/drehtuer/BuildContainers. Renovate updates the digest here and in the workflows together.
   "name": "NextAlarm (Android)",
-  "image": "ghcr.io/drehtuer/android:latest@sha256:cdb3f215049186407698351bf1bcc802649af59cac8eb6fe6204a64648fb30d7",
+  "image": "ghcr.io/drehtuer/android:latest@sha256:ee7c8b27b0dff35a4991ece6f6f922f0a85e0ec1b3206520d94995ff8210f967",
   "remoteUser": "builder",
   // Shared with the other repositories that use the build containers: one Gradle cache instead of one per repository.
   "mounts": [
