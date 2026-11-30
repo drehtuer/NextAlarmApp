@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   submit:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # The shared build container, the same image as .devcontainer/devcontainer.json (docs/development.md).
     container:
       image: ghcr.io/drehtuer/android:latest@sha256:cdb3f215049186407698351bf1bcc802649af59cac8eb6fe6204a64648fb30d7
