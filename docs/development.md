@@ -23,8 +23,10 @@ What exactly is in the image, and how it is kept up to date, is described in the
   belong to the host user.
 - The SDK licences are accepted and the SDK is writable, so the Android Gradle plugin can download further SDK
   packages itself; they last until the container is rebuilt. Gradle is not installed: the project uses the wrapper.
-- The Gradle cache (`~/.gradle`) and `~/.android` are the named volumes `gradle-cache` and `android-user`, which all
-  repositories using the build containers share, so dependencies are downloaded once and survive a rebuild.
+- The Gradle cache (`~/.gradle`) is the named volume `nextalarm-gradle`, so dependencies survive a rebuild. It belongs
+  to this repository alone: Gradle's lock handoff does not cross containers, so two devcontainers on one Gradle cache
+  block each other's builds. `~/.android` is the volume `android-user`, which all repositories using the build
+  containers share.
 
 VS Code extensions installed in the container: Kotlin, Gradle, Mermaid preview for Markdown and EditorConfig.
 
