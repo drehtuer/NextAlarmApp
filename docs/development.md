@@ -114,6 +114,7 @@ rather than in SonarCloud, so that the decision is reviewed with the code:
 | Dependabot alerts and security updates | Repository settings | Alerts for dependencies with a known vulnerability, and pull requests that fix them. |
 | Dependency submission | `.github/workflows/dependency-submission.yml` | On every push to `main`, sends the resolved Gradle dependencies to GitHub's dependency graph, which cannot read them from the build files. The alerts for Gradle dependencies depend on it. |
 | CodeQL | `.github/workflows/codeql.yml` | Code scanning with the security and quality queries, for the Kotlin code and the workflows, on pull requests, on `main` and weekly. Findings are under **Security → Code scanning**. |
+| Repository hygiene | `.github/workflows/prek.yml` | On pull requests and on `main`, runs the [prek](https://prek.j178.dev) hooks in `.pre-commit-config.yaml`: whitespace, merge markers, private keys, executable bits, and the syntax of YAML, JSON, TOML and XML files. `prek install` makes the same checks the local git hook; `prek run --all-files` reproduces the job. |
 | OpenSSF Scorecard | `.github/workflows/scorecard.yml` | Checks the repository's security practices on `main` and weekly, and publishes the score shown in the README. |
 | Secret scanning | Repository settings | Finds committed secrets and blocks pushes that contain them. |
 | Private vulnerability reporting | Repository settings | How [SECURITY.md](SECURITY.md) asks for vulnerabilities to be reported. |

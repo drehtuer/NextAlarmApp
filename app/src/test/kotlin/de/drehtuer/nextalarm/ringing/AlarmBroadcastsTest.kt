@@ -422,4 +422,3 @@ class AlarmReceiversTest {
         assertFailsWith<NullPointerException> { receiver.onReceive(context, Intent(Intent.ACTION_LOCKED_BOOT_COMPLETED)) }
     }
 }
-
