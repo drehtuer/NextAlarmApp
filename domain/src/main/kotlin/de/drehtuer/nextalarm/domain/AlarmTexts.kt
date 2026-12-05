@@ -3,7 +3,7 @@ package de.drehtuer.nextalarm.domain
 import java.time.Duration
 import java.time.ZoneId
 
-// What the alarm notifications say. The wording is specified in docs/design.md.
+// What the alarm notifications say. The wording is specified in docs/design.adoc.
 
 data class NotificationText(
     val title: String,

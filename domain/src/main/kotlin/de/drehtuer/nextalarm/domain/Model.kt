@@ -109,7 +109,7 @@ data class Settings(
         const val DEFAULT_RING_TIMEOUT_MINUTES = 3
         const val DEFAULT_SNOOZE_MINUTES = 10
 
-        /** The settings before the user has changed anything. See docs/architecture.md#data-model. */
+        /** The settings before the user has changed anything. See docs/architecture.adoc#data-model. */
         val DEFAULT = Settings(
             alarmCalendars = emptySet(),
             sound = SoundRef.SystemDefault,

@@ -1,0 +1,10 @@
+{
+  "name": "nextalarm-docs",
+  "private": true,
+  "description": "Builds the documentation site (.github/scripts/build-docs.sh). Pinned in package-lock.json and installed with `npm ci`; see docs/development.adoc#documentation-site.",
+  "devDependencies": {
+    "@antora/cli": "3.2.3",
+    "@antora/site-generator": "3.2.3",
+    "mermaid": "12.4.1"
+  }
+}

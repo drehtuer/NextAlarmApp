@@ -1,6 +1,7 @@
-# Builds the documentation (README.md and docs/) with GitHub's Jekyll and publishes it as the GitHub Pages site.
+# Builds the documentation (README.adoc and docs/, in AsciiDoc) with Antora and publishes it as the GitHub Pages site.
 # release.yml calls it for every release it publishes: a release made with GITHUB_TOKEN starts no other workflow.
-# See docs/development.md#documentation-site.
+# On a pull request the site is only built, so that a broken page fails there and not in the release.
+# See docs/development.adoc#documentation-site.
 name: Documentation
 
 on:
@@ -11,6 +12,8 @@ on:
     types: [published]
   # Publishes the documentation of the chosen branch or tag by hand.
   workflow_dispatch:
+  # Builds without publishing.
+  pull_request:
 
 permissions:
   contents: read
@@ -18,22 +21,30 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-26.04
+    # The shared build container, the same image as .devcontainer/devcontainer.json, which brings Node.js
+    # (docs/development.adoc).
+    container:
+      image: ghcr.io/drehtuer/android:latest@sha256:ee7c8b27b0dff35a4991ece6f6f922f0a85e0ec1b3206520d94995ff8210f967
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-
-      - name: Stage the documentation
-        run: .github/scripts/stage-pages.sh _pages "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_REF_NAME"
-
-      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
-          source: _pages
-          destination: _site
+          persist-credentials: false
 
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      # Antora and Mermaid at the versions in package-lock.json. No install scripts: none of them needs one.
+      - name: Install Antora
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      # Links that leave the documentation point to the files at the commit the site is built from.
+      - name: Build the site
+        run: .github/scripts/build-docs.sh "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: build/site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-26.04
     # One deployment at a time. A running one is finished rather than cancelled, so the site is never half updated.

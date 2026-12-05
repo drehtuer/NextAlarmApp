@@ -1,4 +1,4 @@
-// Dependency updates. See docs/development.md#dependency-updates-and-security.
+// Dependency updates. See docs/development.adoc#dependency-updates-and-security.
 // Gradle pull requests also need gradle/verification-metadata.xml to cover the new artifacts before they can pass.
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
@@ -36,6 +36,12 @@
       description: 'Leave the generated Claude review workflow alone',
       matchFileNames: ['.github/workflows/claude-review.yml'],
       enabled: false,
+    },
+    {
+      // Antora's CLI and site generator have to be the same version, and Mermaid only matters for the same site.
+      description: 'Documentation site: Antora and Mermaid in one pull request',
+      matchManagers: ['npm'],
+      groupName: 'documentation site',
     },
     {
       // The shared build container (https://github.com/drehtuer/BuildContainers), pinned by digest in

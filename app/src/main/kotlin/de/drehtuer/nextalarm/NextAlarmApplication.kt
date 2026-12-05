@@ -8,7 +8,9 @@ import de.drehtuer.nextalarm.planning.NextAlarmWorkerFactory
 import de.drehtuer.nextalarm.ringing.AlarmBroadcasts
 import javax.inject.Inject
 
-/** This also runs before the first unlock, so it must not lead to WorkManager. See docs/architecture.md#direct-boot. */
+/**
+ * This also runs before the first unlock, so it must not lead to WorkManager. See docs/architecture.adoc#direct-boot.
+ */
 @HiltAndroidApp
 class NextAlarmApplication : Application(), Configuration.Provider {
     @Inject

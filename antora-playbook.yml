@@ -1,0 +1,50 @@
+# Antora site definition of the documentation site. Built by .github/scripts/build-docs.sh, published by
+# .github/workflows/pages.yml. See docs/development.adoc#documentation-site.
+#
+# The content source is a component that build-docs.sh *generates* under build/antora from README.adoc and docs/,
+# not the documentation itself. Antora wants its pages in modules/<name>/pages/, while the pages here live in docs/
+# and are referred to as docs/<page>.adoc from the code. Assembling the component keeps the repository's own layout.
+#
+# Antora reads a content source from git. `url: .` is this repository, and `branches: HEAD` makes Antora read the
+# worktree, the only place where the generated files exist: they are never committed. This also works on a detached
+# HEAD, which is what a release checks out.
+site:
+  title: NextAlarm
+  url: https://drehtuer.github.io/NextAlarmApp
+  start_page: nextalarm::index.adoc
+
+content:
+  sources:
+    - url: .
+      start_path: build/antora
+      branches: HEAD
+      # The generated pages are not where they are edited, so an "Edit this Page" link would lead nowhere.
+      edit_url: false
+
+asciidoc:
+  attributes:
+    # Section IDs as GitHub makes them ("Direct boot" -> #direct-boot), so that links like
+    # docs/architecture.adoc#direct-boot work on GitHub and on the site alike. docs/.attributes-page.adoc sets the
+    # same for a local render.
+    idprefix: ''
+    idseparator: '-'
+    # Previous / next links at the bottom of each page, in the order of the navigation.
+    page-pagination: ''
+
+ui:
+  bundle:
+    # Antora's default UI, fetched at build time. Its CSS and JavaScript are copied into the site under _/, so the
+    # published site loads nothing from third parties.
+    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true
+  # A few files on top of the bundle: .github/pages/ui (the header, Mermaid) plus Mermaid itself from node_modules,
+  # put together by build-docs.sh.
+  supplemental_files: ./build/antora-ui
+
+runtime:
+  # A warning fails the build: a broken cross-reference or a malformed table otherwise only shows in the log.
+  log:
+    failure_level: warn
+
+output:
+  dir: ./build/site

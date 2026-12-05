@@ -6,7 +6,7 @@ data class CalendarAccount(
     val type: String,
 )
 
-/** Asks the apps that sync calendars to fetch new events now. See docs/architecture.md#re-planning-triggers. */
+/** Asks the apps that sync calendars to fetch new events now. See docs/architecture.adoc#re-planning-triggers. */
 interface CalendarSync {
     /** Only asks: the sync runs later, if at all, and its changes reach the planner through the calendar trigger. */
     fun requestSync(accounts: Set<CalendarAccount>)

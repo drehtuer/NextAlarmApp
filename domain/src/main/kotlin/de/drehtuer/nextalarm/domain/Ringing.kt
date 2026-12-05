@@ -84,15 +84,16 @@ interface SavedAlarmVolume {
 
 /**
  * Sets the phone's alarm stream for an alarm with a maximum volume, and puts it back afterwards. See
- * docs/architecture.md#ringing. Nothing here throws: an alarm that rings at the wrong volume beats one that doesn't ring.
+ * docs/architecture.adoc#ringing. Nothing here throws: an alarm that rings at the wrong volume beats one that doesn't
+ * ring.
  *
  * The user's volume is stored before the stream changes, and only if none is stored yet, so a later alarm, or one rung
  * again after a crash, doesn't take the raised level for the user's own. If storing fails, it is still known in memory, and
  * the alarm goes on with the volume it asked for: being woken comes before the volume after a crash.
  *
  * Android 17 ignores a change of the volume without an error when the app has no foreground service
- * (docs/architecture.md#background-audio-on-android-17), which is the case in the recovery sweep after a reboot. So [restore]
- * looks at whether it had any effect, and if not keeps the stored volume for the next try.
+ * (docs/architecture.adoc#background-audio-on-android-17), which is the case in the recovery sweep after a reboot. So
+ * [restore] looks at whether it had any effect, and if not keeps the stored volume for the next try.
  */
 class AlarmVolumeKeeper(
     private val stream: AlarmStream,
@@ -192,7 +193,7 @@ interface AudioFocus {
 /**
  * Having [AudioFocus] for as long as something wants it. Nothing here throws, and focus that is denied is no reason to stay
  * silent: it only means that other audio goes on. Android 17 denies it without a foreground service, so [retry] asks again
- * when the service is up. See docs/architecture.md#background-audio-on-android-17.
+ * when the service is up. See docs/architecture.adoc#background-audio-on-android-17.
  */
 class AudioFocusHold(private val focus: AudioFocus, private val onProblem: AudioProblem) {
     private var wanted = false
@@ -456,19 +457,19 @@ class FallbackSound<S>(
 
 /**
  * What all ringing alarms share while they ring: one sound, one vibration and one ring timeout. An alarm that fires
- * while another one rings joins it. See docs/architecture.md#ringing.
+ * while another one rings joins it. See docs/architecture.adoc#ringing.
  *
  * Alarm snapshots can differ if the settings changed between two alarms, which is settled as follows: the sound and its
  * volume, also the level of the phone's alarm stream, stay those of the alarm that started it, the phone vibrates while any ringing alarm asks for it, and the
  * timeout is the longest one, so that no alarm rings for less time than it should.
  *
  * The sound is the last thing to start, as Android silences it, without any error, unless a foreground service is running
- * or an activity is visible (see docs/architecture.md#background-audio-on-android-17). A first alarm therefore gets its
- * vibration and timeout, and reports through [onChanged], which leads to the notification and the service. The sound starts
+ * or an activity is visible (see docs/architecture.adoc#background-audio-on-android-17). A first alarm therefore gets
+ * its vibration and timeout, and reports through [onChanged], which leads to the notification and the service. The sound starts
  * at [foregroundSettled], or after [FOREGROUND_WAIT] if that does not come, because a chance of sound beats none.
  *
  * During a call there is no sound: it stops when a call starts, and starts when the call ends, with the alarm vibrating in
- * the meantime. See docs/architecture.md#calls-and-audio-focus.
+ * the meantime. See docs/architecture.adoc#calls-and-audio-focus.
  *
  * The timeout normally ends the ringing through `AlarmEngine`. If that does not happen [HARD_STOP_MARGIN] later, the ringer
  * stops on its own, because a sound nobody can stop is worse than a stored state that is out of date.

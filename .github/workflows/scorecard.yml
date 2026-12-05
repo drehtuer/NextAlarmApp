@@ -1,5 +1,5 @@
 # OpenSSF Scorecard: checks the repository's security practices (pinned actions, branch protection, token
-# permissions, ...) and publishes the score for the README badge. See docs/development.md#dependency-updates-and-security.
+# permissions, ...) and publishes the score for the README badge. See docs/development.adoc#dependency-updates-and-security.
 name: Scorecard
 
 on:

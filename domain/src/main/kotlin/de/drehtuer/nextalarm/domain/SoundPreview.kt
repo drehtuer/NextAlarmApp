@@ -11,7 +11,7 @@ enum class SoundPreviewStatus { IDLE, PLAYING, IN_CALL, ALARM_RINGING }
 /**
  * Plays the alarm sound on screen 5, through the same sources in the same order as an alarm, with its fallback to the
  * next one: [newSound] is a `FallbackSound` of its own, so that what is heard is what will ring. See
- * docs/architecture.md#hearing-the-sound-on-screen-5.
+ * docs/architecture.adoc#hearing-the-sound-on-screen-5.
  *
  * It plays at the phone's alarm volume as it is: the player's gain is 1, there is no ramp, and the stream is never
  * changed, so the maximum volume does not apply. It stops at [stop], after [SOUND_PREVIEW_LIMIT], when a call starts, when

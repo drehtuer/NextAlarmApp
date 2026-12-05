@@ -1,6 +1,6 @@
 {
   // The shared Android build container, the same image (and digest) the CI jobs run in, so a CI failure can be
-  // reproduced here. See docs/development.md#development-container and
+  // reproduced here. See docs/development.adoc#dev-container and
   // https://github.com/drehtuer/BuildContainers. Renovate updates the digest here and in the workflows together.
   "name": "NextAlarm (Android)",
   "image": "ghcr.io/drehtuer/android:latest@sha256:ee7c8b27b0dff35a4991ece6f6f922f0a85e0ec1b3206520d94995ff8210f967",
@@ -17,7 +17,7 @@
       "extensions": [
         "fwcd.kotlin",
         "vscjava.vscode-gradle",
-        "bierner.markdown-mermaid",
+        "asciidoctor.asciidoctor-vscode",
         "editorconfig.editorconfig"
       ]
     }

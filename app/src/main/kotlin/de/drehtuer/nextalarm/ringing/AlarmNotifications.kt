@@ -27,7 +27,7 @@ import de.drehtuer.nextalarm.planning.openDiagnosticsIntent
 import java.time.ZoneId
 
 /**
- * The notifications of an alarm that started. The wording is specified in docs/design.md.
+ * The notifications of an alarm that started. The wording is specified in docs/design.adoc.
  *
  * A full-screen intent needs a permission the user can deny. Android then shows the notification as a heads-up one,
  * which the high importance of the channel allows, with the same actions.

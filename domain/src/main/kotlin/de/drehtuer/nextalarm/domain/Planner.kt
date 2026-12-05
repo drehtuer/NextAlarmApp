@@ -3,7 +3,7 @@ package de.drehtuer.nextalarm.domain
 import java.time.Duration
 import java.time.Instant
 
-/** The rolling planning window. See docs/architecture.md#planning. */
+/** The rolling planning window. See docs/architecture.adoc#planning. */
 val PLANNING_HORIZON: Duration = Duration.ofHours(48)
 
 data class PlanEntry(
@@ -42,7 +42,7 @@ sealed interface PlanCommand {
 }
 
 /**
- * Compares a plan with the existing alarm instances, following the table in docs/architecture.md#planning.
+ * Compares a plan with the existing alarm instances, following the table in docs/architecture.adoc#planning.
  * Instances that do not come from the calendar are left out.
  */
 fun diff(plan: Plan, existing: List<AlarmInstance>, now: Instant): List<PlanCommand> {
