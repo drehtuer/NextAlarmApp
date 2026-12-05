@@ -43,7 +43,8 @@ import org.junit.jupiter.api.DynamicTest.dynamicTest
 import org.junit.jupiter.api.TestFactory
 
 /**
- * Checks every (state, event) pair against the transition table in docs/state_machines.adoc, in every guard variant.
+ * Checks every (state, event) pair against the transition table in openspec/specs/alarm-state-machine/spec.md, in every
+ * guard variant.
  * A pair without an expectation in [expected] must be ignored.
  */
 class AlarmStateMachineTest {

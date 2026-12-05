@@ -9,8 +9,8 @@ import de.drehtuer.nextalarm.domain.WakeUpAutomation
 import de.drehtuer.nextalarm.planning.AppNotifications
 
 /**
- * What the alarm state machine asks of Android. See the entry actions in docs/state_machines.adoc. An alarm that starts
- * to ring stops the [preview] of the sound on screen 5, after it has joined: from then on the preview can't start again.
+ * What the alarm state machine asks of Android. See the entry actions in openspec/specs/alarm-state-machine/spec.md. An
+ * alarm that starts to ring stops the [preview] of the sound on screen 5, after it has joined: from then on the preview can't start again.
  */
 class AppAlarmEffects(
     private val ringer: AlarmRinger,

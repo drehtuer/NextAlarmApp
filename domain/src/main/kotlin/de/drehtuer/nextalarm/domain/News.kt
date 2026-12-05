@@ -7,7 +7,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-// What screen 6 says and allows. The wording is specified in docs/design.adoc.
+// What screen 6 says and allows. The wording is specified in openspec/specs/news-screen/spec.md.
 
 const val MIN_NEWS_MINUTES = 1
 const val MAX_NEWS_MINUTES = 60

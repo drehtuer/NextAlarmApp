@@ -49,7 +49,7 @@ const val LOG_MIME_TYPE = "text/plain"
 enum class Route { HOME, SETTINGS, CALENDAR, ALARM_SETTINGS, NEWS, WEATHER, DIAGNOSTICS, SETUP }
 
 /**
- * The screens and how they connect. See the navigation diagram in docs/screens.adoc.
+ * The screens and how they connect. See the navigation diagram in openspec/specs/app-navigation/spec.md.
  *
  * [diagnosticsRequests] counts the requests to open screen 7 from outside, from a notification: each new value opens it.
  */

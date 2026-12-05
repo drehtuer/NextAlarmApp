@@ -28,7 +28,7 @@ interface EngineLock {
 
 /**
  * Runs the planner state machine: it decides when a planning run starts, and applies its result.
- * A failure of any kind keeps the alarms that are already planned. See docs/architecture.adoc#planning.
+ * A failure of any kind keeps the alarms that are already planned. See openspec/specs/alarm-planning/spec.md.
  */
 class PlannerEngine(
     private val planner: PlannerRepository,

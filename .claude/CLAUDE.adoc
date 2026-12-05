@@ -2,7 +2,8 @@
 
 NextAlarm is an Android-only alarm clock that is controlled by the user's calendars.
 The target device is the *Google Pixel 10a*. There is no iPhone/iOS variant.
-See xref:../README.adoc[README.adoc] and link:../docs/[docs/] for the concept and architecture.
+See xref:../README.adoc[README.adoc] for the concept, link:../openspec/specs/[openspec/specs/] for what the app does
+and link:../docs/[docs/] for how it is built.
 
 == Git
 
@@ -18,20 +19,41 @@ as well as local branches whose upstream is gone (`[gone]` in `git branch -vv`).
 so that everything can be tested on the JVM without a device.
 * State machines are tested exhaustively: every (state, event) pair has a test.
 
+== Specs and changes (OpenSpec)
+
+* The project is specified with https://github.com/Fission-AI/OpenSpec[OpenSpec].
+The specs in `openspec/specs/<capability>/spec.md` are the single source of truth for behaviour, wording and visual
+values: what the app does, every UI string, every colour and size. `openspec/config.yaml` holds the rules for writing
+them.
+* Every change of behaviour goes through an OpenSpec change in `openspec/changes/<change>/` (proposal, design if needed,
+tasks, and the spec deltas), made with the `openspec-propose` skill, implemented with `openspec-apply-change` and,
+once merged, archived with `openspec-archive-change`, which moves the deltas into the specs. A change that alters no
+behaviour (refactoring, tooling, documentation) sets `skip_specs: true` in its `.openspec.yaml`.
+* Open work is the set of changes in `openspec/changes/` (`openspec list`); their `tasks.md` track progress. There is
+no separate TODO or status list.
+* Open questions go into the `design.md` of the change they belong to. A question that would change the specs is
+answered before the tasks that depend on it.
+* Code refers to the spec of what it implements as `openspec/specs/<capability>/spec.md`, with the requirement's name
+where it helps.
+* Validate before committing: `npx openspec validate --all --strict` (after `npm ci`). CI runs the same check on every
+pull request.
+
 == Documentation
 
-* Documentation is written in https://asciidoc.org/[AsciiDoc] (`.adoc`), not Markdown.
-* All documentation lives in `docs/`. The only AsciiDoc file outside `docs/` is `README.adoc`,
-which gives a short overview and links to the documents in `docs/` (apart from this file, which is not documentation).
-A new page includes `docs/.attributes-page.adoc` in its header, like the others, and is added to the list in
+* The specs are Markdown, as OpenSpec requires. Everything else is written in https://asciidoc.org/[AsciiDoc]
+(`.adoc`).
+* `docs/` only explains how the app is built (`architecture.adoc`), how to work on it (`development.adoc`) and the
+security policy. It does not repeat the specs; it links to them. The only AsciiDoc file outside `docs/` is
+`README.adoc`, which gives a short overview and links to `docs/` and the specs (apart from this file, which is not
+documentation).
+A new page in `docs/` includes `docs/.attributes-page.adoc` in its header, like the others, and is added to the list in
 `README.adoc` and to the navigation order in `.github/scripts/build-docs.sh`.
-* Links between pages are cross-references (`xref:architecture.adoc#planning[Planning]`), which work on GitHub and on
-the documentation site. Code refers to a section as `docs/<page>.adoc#<section-id>`.
-* All diagrams are written in https://mermaid.js.org/[Mermaid] as `[source,mermaid]` blocks inside the AsciiDoc files.
-No image files, ASCII art or other diagram tools.
-* When code changes behaviour that is documented, update the documentation in the same change.
-* New open questions go into `docs/open_questions.adoc`; answered ones are moved into the relevant document.
-* The documentation site is built on every pull request and published with every release
-(see `docs/development.adoc#documentation-site`). To check a change locally:
+* Links between pages are cross-references (`xref:architecture.adoc#planning[Planning]`); links to a spec are
+`link:../openspec/specs/<capability>/spec.md[<capability>]`. Both work on GitHub and on the documentation site.
+* All diagrams are written in https://mermaid.js.org/[Mermaid]: `[source,mermaid]` blocks in AsciiDoc, ```` ```mermaid ````
+blocks in Markdown. No image files, ASCII art or other diagram tools.
+* When code changes how the app is built, update `docs/architecture.adoc` in the same change.
+* The documentation site (docs, specs and changes in progress) is built on every pull request and published with every
+release (see `docs/development.adoc#documentation-site`). To check a change locally:
 `devcontainer exec --workspace-folder . npm ci` and then
 `devcontainer exec --workspace-folder . .github/scripts/build-docs.sh`.
