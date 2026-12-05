@@ -10,7 +10,8 @@ import javax.inject.Inject
 
 /**
  * Keeps the app alive while alarms ring. It is sticky: after a crash during ringing Android restarts the process, whose
- * recovery sweep rings the alarm again. See docs/architecture.adoc#recovery. The logic is in [AlarmForeground].
+ * recovery sweep rings the alarm again. See openspec/specs/alarm-reliability/spec.md. The logic is in
+ * [AlarmForeground].
  */
 @AndroidEntryPoint
 class AlarmService : Service(), AlarmForegroundHost {

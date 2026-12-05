@@ -28,7 +28,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The colours docs/design.adoc gives these components, instead of Material's defaults. */
+/** The colours openspec/specs/visual-design/spec.md gives these components, instead of Material's defaults. */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)
 class ThemeComponentsTest {

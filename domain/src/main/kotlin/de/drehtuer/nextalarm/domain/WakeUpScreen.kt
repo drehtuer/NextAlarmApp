@@ -7,7 +7,8 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
-// What the wake-up screen and the media notification say. The wording is specified in docs/design.adoc.
+// What the wake-up screen and the media notification say. The wording is specified in
+// openspec/specs/wake-up-screen/spec.md and openspec/specs/notifications/spec.md.
 
 private val GREETING_DATE = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.ENGLISH)
 private const val SECONDS_PER_MINUTE = 60

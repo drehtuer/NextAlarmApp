@@ -2,7 +2,7 @@ package de.drehtuer.nextalarm.domain
 
 import java.util.Locale
 
-// What the weather screen says and allows. The wording is specified in docs/design.adoc.
+// What the weather screen says and allows. The wording is specified in openspec/specs/weather-screen/spec.md.
 
 /** The search for a place, and what it found. */
 sealed interface PlaceSearch {

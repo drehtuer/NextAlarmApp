@@ -1,4 +1,5 @@
-# Builds the documentation (README.adoc and docs/, in AsciiDoc) with Antora and publishes it as the GitHub Pages site.
+# Validates the OpenSpec specs and changes, builds the documentation (README.adoc and docs/ in AsciiDoc, and the
+# specs and changes in openspec/) with Antora, and publishes it as the GitHub Pages site.
 # release.yml calls it for every release it publishes: a release made with GITHUB_TOKEN starts no other workflow.
 # On a pull request the site is only built, so that a broken page fails there and not in the release.
 # See docs/development.adoc#documentation-site.
@@ -30,9 +31,17 @@ jobs:
         with:
           persist-credentials: false
 
-      # Antora and Mermaid at the versions in package-lock.json. No install scripts: none of them needs one.
-      - name: Install Antora
+      # Antora, markdown-it, Mermaid and the OpenSpec CLI at the versions in package-lock.json. No install scripts: none
+      # of them needs one.
+      - name: Install the tools
         run: npm ci --ignore-scripts --no-audit --no-fund
+
+      # Every spec and change in openspec/ must be well formed: each requirement says SHALL or MUST and has a scenario.
+      - name: Validate the specs
+        env:
+          OPENSPEC_TELEMETRY: "0"
+          DO_NOT_TRACK: "1"
+        run: npx --no-install openspec validate --all --strict --no-interactive
 
       # Links that leave the documentation point to the files at the commit the site is built from.
       - name: Build the site

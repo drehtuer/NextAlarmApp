@@ -33,7 +33,7 @@
     <!--
         usesCleartextTraffic: many podcast feeds and their audio still use plain http, and Android can only allow that for
         the whole app. The app limits it itself: readFeed in :domain refuses an RSS or Atom feed if any address on the way to
-        it was plain http, so only podcasts get to use it. See docs/architecture.adoc#feeds.
+        it was plain http, so only podcasts get to use it. See openspec/specs/news-feeds/spec.md.
     -->
     <application
         android:name=".NextAlarmApplication"
@@ -122,7 +122,7 @@
 
         <!--
             Not directBootAware: it is only for looking at, and nothing on the alarm path needs it. An active tile is only
-            bound when it asks to be, through TileService.requestListeningState. See docs/architecture.adoc#quick-settings-tile.
+            bound when it asks to be, through TileService.requestListeningState. See openspec/specs/quick-settings-tile/spec.md.
         -->
         <service
             android:name=".tile.NextAlarmTileService"

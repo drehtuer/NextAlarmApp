@@ -8,7 +8,7 @@ val MAX_LATENESS: Duration = Duration.ofMinutes(60)
 /** An alarm later than this gets a "late alarm" notification when it starts ringing. */
 val LATE_NOTICE_THRESHOLD: Duration = Duration.ofMinutes(1)
 
-/** The alarm state machine. docs/state_machines.adoc is the specification. */
+/** The alarm state machine. openspec/specs/alarm-state-machine/spec.md is the specification. */
 sealed interface AlarmState {
     data object Scheduled : AlarmState
     data object Ringing : AlarmState

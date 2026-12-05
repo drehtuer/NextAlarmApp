@@ -27,7 +27,7 @@ released, the report is published as a security advisory, crediting you if you w
 In scope, for example:
 
 * feeds and podcasts: the app downloads and parses feeds from servers the user does not control (see
-xref:architecture.adoc#feeds[Feeds]), so anything that gets past its limits on XML, size, addresses or time;
+link:../openspec/specs/news-feeds/spec.md[news-feeds]), so anything that gets past its limits on XML, size, addresses or time;
 * a way for another app on the phone to start, stop, snooze or read alarms through NextAlarm's components;
 * data of the app (the alarm calendars' events, settings, history) leaking to other apps or off the phone;
 * a dependency of the app with a known vulnerability that is reachable from NextAlarm.

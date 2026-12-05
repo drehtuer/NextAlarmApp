@@ -20,7 +20,7 @@ import org.junit.jupiter.api.DynamicTest
 import org.junit.jupiter.api.DynamicTest.dynamicTest
 import org.junit.jupiter.api.TestFactory
 
-/** Checks every (state, event) pair against the transition table in docs/state_machines.adoc. */
+/** Checks every (state, event) pair against the transition table in openspec/specs/planner-state-machine/spec.md. */
 class PlannerStateMachineTest {
     private val context = PlannerContext(generation = 5)
     private val current = 5L

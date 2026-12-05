@@ -21,7 +21,7 @@ sonar {
         property("sonar.coverage.exclusions", ".github/**")
         // Clear-text traffic is allowed on purpose, for podcasts that still use plain http; Android can only allow it for
         // the whole app, and the app refuses it for RSS and Atom feeds itself. See the comment in the manifest and
-        // docs/architecture.adoc#feeds.
+        // openspec/specs/news-feeds/spec.md.
         property("sonar.issue.ignore.multicriteria", "cleartext,obfuscation")
         property("sonar.issue.ignore.multicriteria.cleartext.ruleKey", "xml:S5332")
         property("sonar.issue.ignore.multicriteria.cleartext.resourceKey", "app/src/main/AndroidManifest.xml")

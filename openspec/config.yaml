@@ -1,0 +1,24 @@
+schema: spec-driven
+
+# Constraints for every OpenSpec artifact of NextAlarm. General documentation is in README.adoc and docs/.
+context: |
+  NextAlarm is an Android-only alarm clock controlled by calendars. The only target device is the Google Pixel 10a with
+  Android 17 (minSdk and targetSdk 37); there is no iOS, Wear OS or tablet variant. Kotlin, Jetpack Compose, Hilt, Room,
+  WorkManager. English UI only. No proprietary dependencies (no Google Play Services, no Firebase), so that the app can
+  go to F-Droid.
+  Fail-safe first: no failure may remove a planned alarm or keep an alarm from ringing or from being stopped.
+  The specs in openspec/specs are the single source of truth for behaviour, wording and visual values. docs/ only
+  explains the architecture and the development process, in AsciiDoc.
+
+rules:
+  specs:
+    - One line per paragraph and per scenario step; do not wrap lines.
+    - Quote UI text exactly, in double quotes, with the curly quotes and apostrophes the app shows.
+    - Every state machine requirement covers every (state, event) pair, with "ignore" for pairs that change nothing.
+  design:
+    - Diagrams are Mermaid blocks. No images or ASCII art.
+    - Keep logic in the pure Kotlin domain module, and Android APIs behind thin interfaces that can be faked on the JVM.
+  tasks:
+    - Every task that adds or changes a function includes its unit tests.
+    - State machine changes include a test for every (state, event) pair.
+    - Checks that need the phone are separate tasks, marked "(device)".

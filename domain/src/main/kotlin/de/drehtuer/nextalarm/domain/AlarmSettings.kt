@@ -4,7 +4,7 @@ import java.net.URI
 import java.net.URISyntaxException
 import kotlin.math.roundToInt
 
-// What screen 5 says and offers. The wording is specified in docs/design.adoc.
+// What screen 5 says and offers. The wording is specified in openspec/specs/alarm-settings-screen/spec.md.
 
 /** The phone's alarm stream volume, in its own steps. */
 data class AlarmVolume(

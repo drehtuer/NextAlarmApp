@@ -4,7 +4,7 @@ import java.net.URLEncoder
 import java.util.Locale
 import kotlin.math.roundToInt
 
-// The weather forecast after the news. See docs/architecture.adoc#weather.
+// The weather forecast after the news. See openspec/specs/weather/spec.md.
 
 data class Coordinates(val latitude: Double, val longitude: Double)
 
