@@ -8,7 +8,7 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
-// What the screens and notifications say. The wording is specified in docs/design.md.
+// What the screens and notifications say. The wording is specified in docs/design.adoc.
 
 private val TIME = DateTimeFormatter.ofPattern("HH:mm", Locale.ENGLISH)
 private val TIME_WITH_SECONDS = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.ENGLISH)

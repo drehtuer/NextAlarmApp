@@ -92,7 +92,9 @@ fun showOnTile(tile: Tile?, model: NextAlarmTile) {
     tile.updateTile()
 }
 
-/** The quick settings tile. It is read-only: tapping it opens the app. See docs/architecture.md#quick-settings-tile. */
+/**
+ * The quick settings tile. It is read-only: tapping it opens the app. See docs/architecture.adoc#quick-settings-tile.
+ */
 @AndroidEntryPoint
 class NextAlarmTileService : TileService() {
     @Inject

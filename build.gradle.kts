@@ -16,9 +16,12 @@ sonar {
         property("sonar.androidVariant", "debug")
         // Generated code, such as Hilt's, is not ours to fix and would distort the coverage.
         property("sonar.exclusions", "**/build/**")
+        // The documentation site's build and its browser script (.github/), checked by building the site on every pull
+        // request rather than by unit tests. Not app code, so not part of the coverage.
+        property("sonar.coverage.exclusions", ".github/**")
         // Clear-text traffic is allowed on purpose, for podcasts that still use plain http; Android can only allow it for
         // the whole app, and the app refuses it for RSS and Atom feeds itself. See the comment in the manifest and
-        // docs/architecture.md#feeds.
+        // docs/architecture.adoc#feeds.
         property("sonar.issue.ignore.multicriteria", "cleartext,obfuscation")
         property("sonar.issue.ignore.multicriteria.cleartext.ruleKey", "xml:S5332")
         property("sonar.issue.ignore.multicriteria.cleartext.resourceKey", "app/src/main/AndroidManifest.xml")

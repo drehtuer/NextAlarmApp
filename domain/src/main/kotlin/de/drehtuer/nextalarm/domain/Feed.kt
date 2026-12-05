@@ -101,7 +101,7 @@ const val MAX_FEED_BYTES: Long = 16L * 1024 * 1024
 /**
  * Downloads and parses the feed at [url]. It blocks. Everything that fetches a feed comes through here, the wake-up
  * automation with a stored address as well as the news screen, so this is where plain http is limited to podcasts.
- * Android can only allow cleartext for the whole app. See docs/architecture.md#feeds.
+ * Android can only allow cleartext for the whole app. See docs/architecture.adoc#feeds.
  */
 fun readFeed(url: String, downloader: FeedDownloader): FeedResult {
     val address = url.trim()

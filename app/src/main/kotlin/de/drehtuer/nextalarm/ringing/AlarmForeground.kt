@@ -13,8 +13,8 @@ interface AlarmForegroundHost {
 /**
  * Keeps `AlarmService` in step with the ringing alarms. The sound itself runs in `AlarmRinger`, in the app's process. The
  * service is what lets the process live on while the app is in the background, what shows the notification, and what lets
- * the sound be heard at all: see docs/architecture.md#background-audio-on-android-17. So [onSettled] tells the ringer when
- * the service has gone into the foreground, or that Android refused it. That goes out after this class's lock is released,
+ * the sound be heard at all: see docs/architecture.adoc#background-audio-on-android-17. So [onSettled] tells the ringer
+ * when the service has gone into the foreground, or that Android refused it. That goes out after this class's lock is released,
  * as the ringer calls in here while it holds its own.
  *
  * The first ringing alarm's notification belongs to the service, the others are posted as usual. Android removes the

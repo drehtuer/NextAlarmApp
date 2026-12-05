@@ -14,7 +14,7 @@ plugins {
 }
 
 // Release signing comes from the environment, so that the key never enters the repository. Without it, the release build
-// is unsigned. See docs/development.md#releases.
+// is unsigned. See docs/development.adoc#releases.
 val signingKeystore: Provider<String> = providers.environmentVariable("SIGNING_KEYSTORE_FILE")
 val releaseSigned = signingKeystore.isPresent
 

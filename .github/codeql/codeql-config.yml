@@ -1,4 +1,4 @@
-# CodeQL configuration for .github/workflows/codeql.yml. See docs/development.md#dependency-updates-and-security.
+# CodeQL configuration for .github/workflows/codeql.yml. See docs/development.adoc#dependency-updates-and-security.
 name: NextAlarm CodeQL configuration
 
 query-filters:

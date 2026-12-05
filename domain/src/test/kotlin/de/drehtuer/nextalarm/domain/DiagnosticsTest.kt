@@ -9,7 +9,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** The examples of docs/design.md: "now" is Friday 6 November, 20:00. */
+/** The examples of docs/design.adoc: "now" is Friday 6 November, 20:00. */
 class DiagnosticsTest {
     private val zone = ZoneId.of("Europe/Berlin")
     private val now = Instant.parse("2026-11-06T19:00:00Z")

@@ -17,12 +17,8 @@ ij_kotlin_allow_trailing_comma_on_call_site = true
 [*.xml]
 indent_size = 4
 
-[*.{json,yml,yaml,toml}]
+[*.{json,yml,yaml,toml,js,hbs}]
 indent_size = 2
-
-[*.md]
-# Two trailing spaces are a hard line break in Markdown.
-trim_trailing_whitespace = false
 
 [*.{bat,cmd}]
 end_of_line = crlf

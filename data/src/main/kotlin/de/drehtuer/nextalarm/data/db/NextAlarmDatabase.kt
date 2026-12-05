@@ -113,7 +113,7 @@ val MIGRATION_4_5 = object : Migration(4, 5) {
 
 /**
  * All app data. The database lives in device-protected storage, so that alarms can ring before the first unlock
- * after a reboot. See docs/architecture.md#direct-boot.
+ * after a reboot. See docs/architecture.adoc#direct-boot.
  */
 @Database(
     entities = [AlarmInstanceEntity::class, SettingsEntity::class, PlannerEntity::class],

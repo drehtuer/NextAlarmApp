@@ -116,8 +116,8 @@ class AlarmActionReceiver : BroadcastReceiver() {
 }
 
 /**
- * The phone booted and has not been unlocked yet. See docs/architecture.md#direct-boot. Any other broadcast that reaches
- * it is ignored.
+ * The phone booted and has not been unlocked yet. See docs/architecture.adoc#direct-boot. Any other broadcast that
+ * reaches it is ignored.
  */
 @AndroidEntryPoint
 class LockedBootReceiver : BroadcastReceiver() {

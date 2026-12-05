@@ -12,7 +12,7 @@ private val ALARM_DATE = DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.ENGLI
 /** About three lines at the size of a single title on a 411 dp wide screen. */
 private const val LONG_TITLE_LENGTH = 60
 
-/** What the alarm screen (screen 8) shows. The wording is specified in docs/design.md. */
+/** What the alarm screen (screen 8) shows. The wording is specified in docs/design.adoc. */
 data class AlarmScreenModel(
     val date: String,
     val time: String,

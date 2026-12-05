@@ -1,0 +1,11 @@
+// Attributes shared by every page, included in the header of README.adoc and of each page in docs/.
+// GitHub ignores includes and uses its own settings (the same section IDs); the documentation site takes its
+// attributes from antora-playbook.yml. So this applies to a local render with asciidoctor or an editor's preview.
+:doctype: article
+:icons: font
+:idprefix:
+:idseparator: -
+:lang: en
+:source-highlighter: highlight.js
+:toc: auto
+:xrefstyle: short

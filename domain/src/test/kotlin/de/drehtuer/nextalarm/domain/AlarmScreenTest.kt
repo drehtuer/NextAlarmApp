@@ -8,7 +8,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** The examples of docs/design.md: an alarm rings on Saturday 7 November at 06:00. */
+/** The examples of docs/design.adoc: an alarm rings on Saturday 7 November at 06:00. */
 class AlarmScreenTest {
     private val zone = ZoneId.of("Europe/Berlin")
     private val now = Instant.parse("2026-11-07T05:00:00Z")

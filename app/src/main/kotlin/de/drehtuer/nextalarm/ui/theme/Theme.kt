@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
-// Every value comes from docs/design.md.
+// Every value comes from docs/design.adoc.
 
 val LightColors = lightColorScheme(
     primary = Color(0xFF00639B),

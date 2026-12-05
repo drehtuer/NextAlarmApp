@@ -16,7 +16,7 @@ sealed interface RecoveryStep {
 
 /**
  * What the recovery sweep does, after a reboot or crash. At process start nothing is playing yet, and the persisted
- * state says what should be. See docs/architecture.md#recovery. Every event is defined in every state, so running the
+ * state says what should be. See docs/architecture.adoc#recovery. Every event is defined in every state, so running the
  * sweep twice is harmless.
  */
 fun recoverySteps(alarms: List<AlarmInstance>, now: Instant): List<RecoveryStep> = alarms.mapNotNull { alarm ->

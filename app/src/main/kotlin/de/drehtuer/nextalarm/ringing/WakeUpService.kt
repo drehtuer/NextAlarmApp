@@ -10,7 +10,7 @@ import javax.inject.Inject
 
 /**
  * Keeps the app alive while the wake-up automation plays. It is not sticky: an interrupted automation is not resumed,
- * see docs/architecture.md#recovery. The logic is in [WakeUpForeground].
+ * see docs/architecture.adoc#recovery. The logic is in [WakeUpForeground].
  */
 @AndroidEntryPoint
 class WakeUpService : Service(), WakeUpForegroundHost {

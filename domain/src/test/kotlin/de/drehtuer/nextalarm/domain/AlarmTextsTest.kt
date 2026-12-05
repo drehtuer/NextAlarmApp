@@ -8,7 +8,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** The wording comes from docs/design.md. */
+/** The wording comes from docs/design.adoc. */
 class AlarmTextsTest {
     private val zone = ZoneId.of("Europe/Berlin")
     private val at = Instant.parse("2026-11-07T05:45:00Z")

@@ -48,14 +48,14 @@ private suspend fun <T> eachOnItsOwn(items: Iterable<T>, step: suspend (T) -> Un
 }
 
 /**
- * Runs the alarm state machine against stored alarms. docs/state_machines.md is the specification.
+ * Runs the alarm state machine against stored alarms. docs/state_machines.adoc is the specification.
  *
  * Alarms get events from many sides at once: the system, the user, the ring timeout, the recovery sweep and the planner.
  * The [lock] keeps each read and write of a state in one piece, so that, say, a `Fire` that read `Ringing` cannot
  * overwrite the `Done` of a `Dismiss` that came in between.
  *
  * A failure of one alarm does not get in the way of the others. Each call handles every alarm it can, and then throws
- * the first failure, for the caller to report. See docs/architecture.md#when-the-database-fails.
+ * the first failure, for the caller to report. See docs/architecture.adoc#when-the-database-fails.
  */
 class AlarmEngine(
     private val alarms: AlarmRepository,
@@ -136,7 +136,7 @@ class AlarmEngine(
     }
 
     /**
-     * The recovery sweep, see docs/architecture.md#recovery. A reboot also clears the notifications, so a snoozed
+     * The recovery sweep, see docs/architecture.adoc#recovery. A reboot also clears the notifications, so a snoozed
      * alarm gets its own back: it is the only way to dismiss the alarm before it rings again.
      */
     suspend fun recover() = lock.withLock {

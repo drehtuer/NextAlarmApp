@@ -22,7 +22,7 @@ include(":app", ":data", ":domain")
 // KSP and Hilt. None of them ships in the APK. Each one is raised to the first version without the advisories that
 // Dependabot reports, for every configuration of every project and for the build scripts' own classpath. A floor can
 // go once the tools that bring the library in require a fixed version themselves.
-// See docs/development.md#dependency-updates-and-security.
+// See docs/development.adoc#dependency-updates-and-security.
 val securityFloors = mapOf(
     "com.google.guava:guava" to "33.7.2",
     "org.bouncycastle:bcprov-jdk18on" to "1.85",

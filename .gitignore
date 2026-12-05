@@ -6,6 +6,6 @@ local.properties
 .idea/
 .vscode/
 
-# Local build of the documentation site (docs/development.md)
-_pages/
-_site/
+# Antora and Mermaid for the documentation site (docs/development.adoc#documentation-site); the site is built
+# into build/.
+node_modules/

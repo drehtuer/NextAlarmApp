@@ -61,7 +61,7 @@ fun scopedSoundWorker(scope: CoroutineScope, dispatcher: CoroutineDispatcher) = 
 /**
  * The alarm path. All of it can run before the first unlock, when credential-encrypted storage is not available, so
  * nothing here may lead to WorkManager, whose database is stored there. `PlanningModule` builds on this, not the other
- * way round. See docs/architecture.md#direct-boot.
+ * way round. See docs/architecture.adoc#direct-boot.
  */
 @Module
 @InstallIn(SingletonComponent::class)

@@ -9,7 +9,6 @@ repos:
     hooks:
       # Whitespace and line endings.
       - id: trailing-whitespace
-        args: [--markdown-linebreak-ext=md]
       - id: end-of-file-fixer
         exclude: /schemas/.+\.json$  # Room writes these without a final newline
       - id: mixed-line-ending

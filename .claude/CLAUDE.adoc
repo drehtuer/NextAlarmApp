@@ -1,0 +1,37 @@
+= NextAlarm: project rules
+
+NextAlarm is an Android-only alarm clock that is controlled by the user's calendars.
+The target device is the *Google Pixel 10a*. There is no iPhone/iOS variant.
+See xref:../README.adoc[README.adoc] and link:../docs/[docs/] for the concept and architecture.
+
+== Git
+
+* Always delete local stale branches once they have been merged:
+** after a merge, delete the merged branch locally (`git branch -d <branch>`);
+** run `git fetch --prune` and delete every local branch listed by `git branch --merged main` (except `main`)
+as well as local branches whose upstream is gone (`[gone]` in `git branch -vv`).
+
+== Testing
+
+* Every function in the code must be unit tested. A change that adds or modifies a function includes its tests.
+* Keep logic in plain Kotlin (the `domain` module) and access to Android APIs behind thin interfaces,
+so that everything can be tested on the JVM without a device.
+* State machines are tested exhaustively: every (state, event) pair has a test.
+
+== Documentation
+
+* Documentation is written in https://asciidoc.org/[AsciiDoc] (`.adoc`), not Markdown.
+* All documentation lives in `docs/`. The only AsciiDoc file outside `docs/` is `README.adoc`,
+which gives a short overview and links to the documents in `docs/` (apart from this file, which is not documentation).
+A new page includes `docs/.attributes-page.adoc` in its header, like the others, and is added to the list in
+`README.adoc` and to the navigation order in `.github/scripts/build-docs.sh`.
+* Links between pages are cross-references (`xref:architecture.adoc#planning[Planning]`), which work on GitHub and on
+the documentation site. Code refers to a section as `docs/<page>.adoc#<section-id>`.
+* All diagrams are written in https://mermaid.js.org/[Mermaid] as `[source,mermaid]` blocks inside the AsciiDoc files.
+No image files, ASCII art or other diagram tools.
+* When code changes behaviour that is documented, update the documentation in the same change.
+* New open questions go into `docs/open_questions.adoc`; answered ones are moved into the relevant document.
+* The documentation site is built on every pull request and published with every release
+(see `docs/development.adoc#documentation-site`). To check a change locally:
+`devcontainer exec --workspace-folder . npm ci` and then
+`devcontainer exec --workspace-folder . .github/scripts/build-docs.sh`.

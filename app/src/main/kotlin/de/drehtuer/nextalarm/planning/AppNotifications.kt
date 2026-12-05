@@ -21,8 +21,8 @@ import java.time.Instant
 import java.time.ZoneId
 
 /**
- * The "Next alarm" and "Fail-safe warning" notifications. The wording is specified in docs/design.md. Whatever changes
- * the next alarm comes through [showNextAlarm], so this is also where the quick settings tile hears about it.
+ * The "Next alarm" and "Fail-safe warning" notifications. The wording is specified in docs/design.adoc. Whatever
+ * changes the next alarm comes through [showNextAlarm], so this is also where the quick settings tile hears about it.
  */
 class AppNotifications(
     private val context: Context,

@@ -44,7 +44,7 @@ interface PodcastOutput {
  * Holds audio back until the wake-up service is in the foreground, as Android 17 silences it otherwise, with no error. Only
  * one thing plays at a time, so only the latest action waits. After [limit] it goes ahead anyway, as a chance of sound beats
  * none. [beforeAudio] comes just before the audio starts, for what Android also only allows with the service up. See
- * docs/architecture.md#background-audio-on-android-17.
+ * docs/architecture.adoc#background-audio-on-android-17.
  */
 class ForegroundGate(
     private val timers: RingTimers,
@@ -177,7 +177,7 @@ data class WakeUpStatus(
 
 /**
  * The wake-up automation: says the title of every dismissed alarm in turn, then plays the news.
- * See docs/architecture.md#wake-up-automation-and-the-lock-screen.
+ * See docs/architecture.adoc#wake-up-automation-and-the-lock-screen.
  *
  * Only one thing plays at a time. Several alarms share one automation, as they share the ringing:
  *
@@ -186,7 +186,8 @@ data class WakeUpStatus(
  *   All of them get their `NewsDone` when it ends. If their news sources differ, the first alarm's is played.
  * - A title to say while news plays stops the news, which starts again after it, so that no two voices talk at once.
  *
- * No audio plays during a call, and other audio pauses while this plays. See docs/architecture.md#calls-and-audio-focus.
+ * No audio plays during a call, and other audio pauses while this plays. See
+ * docs/architecture.adoc#calls-and-audio-focus.
  *
  * All of this runs under a lock of its own, and the engine's is held when [startAnnouncement], [startNews] and [leave]
  * are called: [report] must therefore not call the engine directly.
