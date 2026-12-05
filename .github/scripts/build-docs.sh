@@ -38,13 +38,14 @@ EOF
 # - In docs/, xref:../README.adoc becomes xref:index.adoc.
 # - Every other relative link leaves the site and goes to the file on GitHub at the given ref.
 stage() {
+    local source=$1 target=$2
     sed -E \
         -e '/^include::(docs\/)?\.attributes-page\.adoc\[\]$/d' \
         -e 's#xref:docs/#xref:#g' \
         -e 's#xref:\.\./README\.adoc#xref:index.adoc#g' \
         -e "s#link:\.\./#link:${blob}/#g" \
         -e "s#link:([A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*)\[#link:${blob}/\1[#g" \
-        "$1" > "$2"
+        "$source" > "$target"
 }
 
 stage "$root/README.adoc" "$pages/index.adoc"
