@@ -76,6 +76,9 @@ it is not downloaded on every CI run, and update the digest here once it is publ
 
 | `./gradlew coverageReports`
 | Runs the unit tests of all modules and writes their coverage reports.
+
+| `./gradlew ktlintCheck detekt lint`
+| Runs the static analysis (see <<static-analysis,Static analysis>>). `./gradlew ktlintFormat` fixes what ktlint can.
 |===
 
 Every APK build also leaves a copy under the name it is shared with, in `app/build/outputs/named-apk/<variant>/`:
@@ -89,6 +92,27 @@ The coverage reports are JaCoCo XML and HTML files, written to `domain/build/rep
 Robolectric downloads its Android runtime from Maven Central into `~/.m2/repository` on the first run. Maven Central
 sometimes answers this download with HTTP 429; if a test fails with `Failed to fetch maven artifact`, run it again later.
 
+[#static-analysis]
+=== Static analysis
+
+Three tools check every module, set up once in the root `build.gradle.kts`, and CI runs all three:
+
+* *ktlint* (the `org.jlleitschuh.gradle.ktlint` plugin) checks the formatting, with the style in `.editorconfig`.
+* *detekt* checks the Kotlin code for complexity, likely bugs and naming, with the default rules plus the overrides in
+`config/detekt/detekt.yml`. Its own copies of the formatting rules are off there, so that ktlint alone decides on
+formatting; the two bundle different ktlint versions and would otherwise contradict each other.
+* *Android lint* checks `app` and `data` against the platform. Warnings fail the build like errors, and `app` also lints
+the modules it depends on (`checkDependencies`). The checks that only report a newer version of a dependency, of the
+Android Gradle plugin or of Gradle are off: they would fail a build that changed nothing the day something is
+released, and updates are Renovate's job. `ObsoleteLintCustomCheck` (a library ships lint checks this lint version
+cannot load, today `androidx.lifecycle`) is only informational, for the same reason, and because a baseline cannot hold
+it: lint records the path of the library's jar in the Gradle cache, which differs on every machine.
+
+The findings that were already in the code when the tools were added are recorded in baseline files next to each
+module's build file (`ktlint-baseline.xml`, `detekt-baseline.xml`, `lint-baseline.xml`) and are not reported again;
+anything new fails the build. Fix what a baseline lists and then shrink it with `ktlintGenerateBaseline`,
+`detektBaseline` or `updateLintBaseline`, but never regenerate a baseline to make a new finding go away.
+
 === Updating dependencies
 
 Gradle checks every dependency against the checksums in `gradle/verification-metadata.xml`, and the build fails on
@@ -99,14 +123,15 @@ be missed, and the build then fails on a clean machine such as CI:
 [,bash]
 ----
 GRADLE_USER_HOME=$(mktemp -d) ./gradlew --write-verification-metadata sha256 --no-configuration-cache \
-    clean coverageReports :app:assembleDebug :app:assembleDebugAndroidTest sonarResolver
+    clean coverageReports ktlintCheck detekt lint :app:assembleDebug :app:assembleDebugAndroidTest sonarResolver
 ----
 
 == Continuous integration and SonarCloud
 
 link:../.github/workflows/build.yml[`.github/workflows/build.yml`] runs on every pull request and on every push to
-`main`. It builds the app, runs the unit tests with coverage and sends the analysis to
-https://sonarcloud.io/project/overview?id=drehtuer_NextAlarmApp[SonarCloud], which shows the line and branch coverage.
+`main`. It runs the <<static-analysis,static analysis>>, builds the app, runs the unit tests with coverage and sends
+the analysis to https://sonarcloud.io/project/overview?id=drehtuer_NextAlarmApp[SonarCloud], which shows the line and
+branch coverage.
 Pull requests from forks and from Dependabot skip the SonarCloud step, as their runs get no access to `SONAR_TOKEN`
 (Dependabot's runs only get Dependabot secrets). Their changes are analysed on `main` after the merge. Renovate's
 pull requests come from branches in this repository and are analysed like any other. Dependabot still opens security
@@ -138,7 +163,7 @@ obfuscation would hide nothing. Shrinking with R8 would be a separate decision, 
 
 | Renovate updates
 | `renovate.json5`
-| Weekly pull requests for Gradle dependencies, the Gradle wrapper, GitHub Actions and the build container, opened early on Monday. A release is only proposed after 14 days, except for the build container, which is our own image. Minor and patch updates of Gradle dependencies come in one pull request, the actions in another, and a new build container digest in a third, which moves the dev container and all workflows at once. The Dependency Dashboard issue lists everything that is waiting. Runs from the https://github.com/apps/renovate[Renovate app].
+| Weekly pull requests for Gradle dependencies, the Gradle wrapper, GitHub Actions, the workflow linters in `.pre-commit-config.yaml` and the build container, opened early on Monday. A release is only proposed after 14 days, except for the build container, which is our own image. Minor and patch updates of Gradle dependencies come in one pull request, the actions in another, and a new build container digest in a third, which moves the dev container and all workflows at once. The Dependency Dashboard issue lists everything that is waiting. Runs from the https://github.com/apps/renovate[Renovate app].
 
 | Dependabot alerts and security updates
 | Repository settings
@@ -154,7 +179,7 @@ obfuscation would hide nothing. Shrinking with R8 would be a separate decision, 
 
 | Repository hygiene
 | `.github/workflows/prek.yml`
-| On pull requests and on `main`, runs the https://prek.j178.dev[prek] hooks in `.pre-commit-config.yaml`: whitespace, merge markers, private keys, executable bits, and the syntax of YAML, JSON, TOML and XML files. `prek install` makes the same checks the local git hook; `prek run --all-files` reproduces the job.
+| On pull requests and on `main`, runs the https://prek.j178.dev[prek] hooks in `.pre-commit-config.yaml`: whitespace, merge markers, private keys, executable bits, and the syntax of YAML, JSON, TOML and XML files, and the workflows themselves: https://github.com/rhysd/actionlint[actionlint] for their syntax, expressions and the shell in `run:` blocks (`.github/actionlint.yaml` tells it that `ubuntu-26.04` is a GitHub-hosted runner), https://docs.zizmor.sh[zizmor] for their security (unpinned actions, template injection, credentials left in `.git`, cache poisoning). `prek install` makes the same checks the local git hook; `prek run --all-files` reproduces the job.
 
 | OpenSSF Scorecard
 | `.github/workflows/scorecard.yml`

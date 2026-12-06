@@ -2,7 +2,15 @@
 // Gradle pull requests also need gradle/verification-metadata.xml to cover the new artifacts before they can pass.
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
-  extends: ['config:recommended'],
+  // pinGitHubActionDigests: actions are referenced by commit SHA with the release as a comment, which zizmor requires
+  // (.pre-commit-config.yaml). Renovate pins any action added by tag and moves SHA and comment together.
+  extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
+
+  // Off by default in Renovate. Updates the remote hooks in .pre-commit-config.yaml (actionlint, zizmor); the builtin
+  // ones need none.
+  'pre-commit': {
+    enabled: true,
+  },
 
   // Commit messages and pull request titles in the repository's own style ("Update ... to ..."), without a
   // Conventional Commits prefix.

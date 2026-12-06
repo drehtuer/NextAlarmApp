@@ -5,6 +5,8 @@ plugins {
     alias(libs.plugins.kotlin.compose) apply false
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.hilt) apply false
+    alias(libs.plugins.ktlint) apply false
+    alias(libs.plugins.detekt) apply false
     alias(libs.plugins.sonarqube)
 }
 
@@ -50,4 +52,68 @@ tasks.register("coverageReports") {
         ":data:createDebugUnitTestCoverageReport",
         ":app:createDebugUnitTestCoverageReport",
     )
+}
+
+// Static analysis for every module (docs/development.adoc#static-analysis): ktlint for formatting,
+// detekt for everything else in the Kotlin code, and Android lint for what only knows the platform.
+//
+// Each tool records the findings that were already there when it was switched on in a baseline file
+// next to the module's build file (`ktlint-baseline.xml`, `detekt-baseline.xml`, `lint-baseline.xml`).
+// Those are known and visible; anything new fails the build. Shrink a baseline by fixing what it lists
+// and regenerating it (`ktlintGenerateBaseline`, `detektBaseline`, `updateLintBaseline`), never by
+// regenerating it over new findings.
+subprojects {
+    apply(plugin = "org.jlleitschuh.gradle.ktlint")
+    apply(plugin = "io.gitlab.arturbosch.detekt")
+
+    dependencies {
+        add("detektPlugins", rootProject.libs.detekt.formatting)
+    }
+
+    extensions.configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
+        baseline.set(file("ktlint-baseline.xml"))
+    }
+
+    extensions.configure<io.gitlab.arturbosch.detekt.extensions.DetektExtension> {
+        buildUponDefaultConfig = true
+        parallel = true
+        config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+        baseline = file("detekt-baseline.xml")
+    }
+
+    plugins.withId("com.android.library") {
+        extensions.configure<com.android.build.api.dsl.LibraryExtension> {
+            lint { configureAndroidLint(this, project) }
+        }
+    }
+
+    plugins.withId("com.android.application") {
+        extensions.configure<com.android.build.api.dsl.ApplicationExtension> {
+            lint {
+                configureAndroidLint(this, project)
+                // The app is linted together with the modules it depends on, so a finding that only shows
+                // once their manifests and resources are merged is still caught.
+                checkDependencies = true
+            }
+        }
+    }
+}
+
+// Warnings fail the build like errors. The three disabled checks only ask whether a newer version of a
+// dependency, of the Android Gradle plugin or of Gradle exists: with warnings as errors they would turn a
+// green build red on a commit that changed nothing, the day something upstream publishes a release.
+// Keeping up to date is Renovate's job.
+fun configureAndroidLint(
+    lint: com.android.build.api.dsl.Lint,
+    project: Project,
+) {
+    lint.abortOnError = true
+    lint.warningsAsErrors = true
+    // Only modules that had findings when warnings became errors have a baseline file.
+    project.file("lint-baseline.xml").takeIf { it.exists() }?.let { lint.baseline = it }
+    lint.disable += setOf("NewerVersionAvailable", "GradleDependency", "AndroidGradlePluginVersion")
+    // A library's own lint checks that this lint version cannot load (today androidx.lifecycle's). Reported, but not
+    // as an error: the fix is a newer library, which is Renovate's, and a baseline cannot hold it, because lint records
+    // the path of the library's jar inside the Gradle cache, which differs on every machine.
+    lint.informational += "ObsoleteLintCustomCheck"
 }
