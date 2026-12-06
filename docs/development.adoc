@@ -138,7 +138,7 @@ obfuscation would hide nothing. Shrinking with R8 would be a separate decision, 
 
 | Renovate updates
 | `renovate.json5`
-| Weekly pull requests for Gradle dependencies, the Gradle wrapper, GitHub Actions and the build container, opened early on Monday. A release is only proposed after 14 days, except for the build container, which is our own image. Minor and patch updates of Gradle dependencies come in one pull request, the actions in another, and a new build container digest in a third, which moves the dev container and all workflows at once. The Dependency Dashboard issue lists everything that is waiting. Runs from the https://github.com/apps/renovate[Renovate app].
+| Weekly pull requests for Gradle dependencies, the Gradle wrapper, GitHub Actions, the workflow linters in `.pre-commit-config.yaml` and the build container, opened early on Monday. A release is only proposed after 14 days, except for the build container, which is our own image. Minor and patch updates of Gradle dependencies come in one pull request, the actions in another, and a new build container digest in a third, which moves the dev container and all workflows at once. The Dependency Dashboard issue lists everything that is waiting. Runs from the https://github.com/apps/renovate[Renovate app].
 
 | Dependabot alerts and security updates
 | Repository settings
@@ -154,7 +154,7 @@ obfuscation would hide nothing. Shrinking with R8 would be a separate decision, 
 
 | Repository hygiene
 | `.github/workflows/prek.yml`
-| On pull requests and on `main`, runs the https://prek.j178.dev[prek] hooks in `.pre-commit-config.yaml`: whitespace, merge markers, private keys, executable bits, and the syntax of YAML, JSON, TOML and XML files. `prek install` makes the same checks the local git hook; `prek run --all-files` reproduces the job.
+| On pull requests and on `main`, runs the https://prek.j178.dev[prek] hooks in `.pre-commit-config.yaml`: whitespace, merge markers, private keys, executable bits, and the syntax of YAML, JSON, TOML and XML files, and the workflows themselves: https://github.com/rhysd/actionlint[actionlint] for their syntax, expressions and the shell in `run:` blocks (`.github/actionlint.yaml` tells it that `ubuntu-26.04` is a GitHub-hosted runner), https://docs.zizmor.sh[zizmor] for their security (unpinned actions, template injection, credentials left in `.git`, cache poisoning). `prek install` makes the same checks the local git hook; `prek run --all-files` reproduces the job.
 
 | OpenSSF Scorecard
 | `.github/workflows/scorecard.yml`
