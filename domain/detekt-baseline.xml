@@ -1,0 +1,318 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:Weather.kt$number == 8 || number == 11 || number == 18 || number in 80..89</ID>
+    <ID>CyclomaticComplexMethod:AlarmStateMachineTest.kt$AlarmStateMachineTest$private fun expected(state: AlarmState, event: AlarmEvent, c: AlarmContext): Transition&lt;AlarmState, AlarmAction&gt;?</ID>
+    <ID>CyclomaticComplexMethod:WakeUp.kt$WakeUpDirector$private fun playing(): WakeUpPlaying?</ID>
+    <ID>ImportOrdering:AlarmEngineTest.kt$import java.time.Duration import kotlin.test.Test import kotlin.test.assertEquals import kotlin.test.assertFalse import kotlin.test.assertNull import kotlin.test.assertTrue import kotlinx.coroutines.runBlocking</ID>
+    <ID>ImportOrdering:AlarmStateMachineTest.kt$import de.drehtuer.nextalarm.domain.AlarmAction.CancelAlarm import de.drehtuer.nextalarm.domain.AlarmAction.IncrementSnoozeCount import de.drehtuer.nextalarm.domain.AlarmAction.JoinAlarmService import de.drehtuer.nextalarm.domain.AlarmAction.LeaveAlarmService import de.drehtuer.nextalarm.domain.AlarmAction.LeaveAllServices import de.drehtuer.nextalarm.domain.AlarmAction.PostLateNotification import de.drehtuer.nextalarm.domain.AlarmAction.PostMissedNotification import de.drehtuer.nextalarm.domain.AlarmAction.PostSnoozeNotification import de.drehtuer.nextalarm.domain.AlarmAction.PostUnansweredNotification import de.drehtuer.nextalarm.domain.AlarmAction.RegisterAlarm import de.drehtuer.nextalarm.domain.AlarmAction.RegisterSnoozeAlarm import de.drehtuer.nextalarm.domain.AlarmAction.RemoveNotifications import de.drehtuer.nextalarm.domain.AlarmAction.ReplaceSnapshot import de.drehtuer.nextalarm.domain.AlarmAction.SetAutoSnoozed import de.drehtuer.nextalarm.domain.AlarmAction.StartAnnouncement import de.drehtuer.nextalarm.domain.AlarmAction.StartNews import de.drehtuer.nextalarm.domain.AlarmEvent.AnnouncementDone import de.drehtuer.nextalarm.domain.AlarmEvent.Create import de.drehtuer.nextalarm.domain.AlarmEvent.Dismiss import de.drehtuer.nextalarm.domain.AlarmEvent.Fire import de.drehtuer.nextalarm.domain.AlarmEvent.NewsDone import de.drehtuer.nextalarm.domain.AlarmEvent.Refresh import de.drehtuer.nextalarm.domain.AlarmEvent.Remove import de.drehtuer.nextalarm.domain.AlarmEvent.RingTimeout import de.drehtuer.nextalarm.domain.AlarmEvent.Snooze import de.drehtuer.nextalarm.domain.AlarmEvent.StopWakeUp import de.drehtuer.nextalarm.domain.AlarmState.Announcing import de.drehtuer.nextalarm.domain.AlarmState.Cancelled import de.drehtuer.nextalarm.domain.AlarmState.Done import de.drehtuer.nextalarm.domain.AlarmState.Missed import de.drehtuer.nextalarm.domain.AlarmState.NewsPlaying import de.drehtuer.nextalarm.domain.AlarmState.Ringing import de.drehtuer.nextalarm.domain.AlarmState.Scheduled import de.drehtuer.nextalarm.domain.AlarmState.Snoozed import de.drehtuer.nextalarm.domain.AlarmState.Unanswered import java.time.Duration import kotlin.test.Test import kotlin.test.assertEquals import org.junit.jupiter.api.DynamicTest import org.junit.jupiter.api.DynamicTest.dynamicTest import org.junit.jupiter.api.TestFactory</ID>
+    <ID>ImportOrdering:FeedParser.kt$import java.io.ByteArrayInputStream import java.io.IOException import java.time.Duration import java.time.Instant import java.time.OffsetDateTime import java.time.format.DateTimeFormatter import java.time.format.DateTimeParseException import java.util.Locale import javax.xml.XMLConstants import javax.xml.parsers.ParserConfigurationException import javax.xml.parsers.SAXParserFactory import org.xml.sax.Attributes import org.xml.sax.InputSource import org.xml.sax.SAXException import org.xml.sax.ext.DefaultHandler2</ID>
+    <ID>ImportOrdering:FeedParserTest.kt$import java.io.File import java.io.IOException import java.lang.reflect.Proxy import java.time.Duration import java.time.Instant import kotlin.test.Test import javax.xml.parsers.ParserConfigurationException import javax.xml.parsers.SAXParser import javax.xml.parsers.SAXParserFactory import kotlin.test.assertEquals import kotlin.test.assertFailsWith import kotlin.test.assertFalse import kotlin.test.assertNotNull import kotlin.test.assertNull import kotlin.test.assertTrue import org.junit.jupiter.params.ParameterizedTest import org.junit.jupiter.params.provider.MethodSource import org.xml.sax.SAXException import org.xml.sax.XMLReader</ID>
+    <ID>ImportOrdering:PlannerEngineTest.kt$import java.io.IOException import java.time.Duration import kotlin.coroutines.cancellation.CancellationException import kotlin.test.Test import kotlin.test.assertEquals import kotlin.test.assertFailsWith import kotlin.test.assertNull import kotlin.test.assertTrue import kotlinx.coroutines.runBlocking</ID>
+    <ID>ImportOrdering:PlannerStateMachineTest.kt$import de.drehtuer.nextalarm.domain.PlannerAction.ApplyPlan import de.drehtuer.nextalarm.domain.PlannerAction.CancelPlanningJob import de.drehtuer.nextalarm.domain.PlannerAction.RemoveFailSafeWarning import de.drehtuer.nextalarm.domain.PlannerAction.ScheduleRetry import de.drehtuer.nextalarm.domain.PlannerAction.ShowFailSafeWarning import de.drehtuer.nextalarm.domain.PlannerAction.StartPlanningJob import de.drehtuer.nextalarm.domain.PlannerEvent.PlanFailed import de.drehtuer.nextalarm.domain.PlannerEvent.PlanSucceeded import de.drehtuer.nextalarm.domain.PlannerEvent.ReplanRequested import de.drehtuer.nextalarm.domain.PlannerEvent.SetupCompleted import de.drehtuer.nextalarm.domain.PlannerState.FailSafe import de.drehtuer.nextalarm.domain.PlannerState.Planned import de.drehtuer.nextalarm.domain.PlannerState.Planning import de.drehtuer.nextalarm.domain.PlannerState.Unconfigured import kotlin.test.Test import kotlin.test.assertEquals import org.junit.jupiter.api.DynamicTest import org.junit.jupiter.api.DynamicTest.dynamicTest import org.junit.jupiter.api.TestFactory</ID>
+    <ID>ImportOrdering:RetentionTest.kt$import java.time.Duration import java.time.Instant import kotlin.test.Test import kotlin.test.assertEquals import kotlin.test.assertTrue import kotlinx.coroutines.runBlocking</ID>
+    <ID>ImportOrdering:WeatherTest.kt$import java.util.Locale import kotlin.test.Test import kotlin.test.assertEquals import kotlin.test.assertFailsWith import kotlin.test.assertFalse import kotlin.test.assertNull import kotlin.test.assertTrue import kotlinx.coroutines.runBlocking</ID>
+    <ID>LargeClass:RingingTest.kt$AlarmRingerTest</ID>
+    <ID>LargeClass:WakeUpDirectorTest.kt$WakeUpDirectorTest</ID>
+    <ID>LongParameterList:AlarmSettings.kt$( settings: Settings, defaultSoundName: String?, volume: AlarmVolume?, soundRejection: String?, preview: SoundPreviewStatus = SoundPreviewStatus.IDLE, /** Whether there is a copy of the phone's default sound. See [AlarmSettingsModel.copyNote]. */ defaultCopied: Boolean = true, )</ID>
+    <ID>LongParameterList:Diagnostics.kt$( record: PlannerRecord, alarms: List&lt;AlarmInstance&gt;, now: Instant, zone: ZoneId, calendar: String, fullScreenAllowed: Boolean, notificationsAllowed: Boolean = true, )</ID>
+    <ID>LongParameterList:DiagnosticsTest.kt$DiagnosticsTest$( id: Long = 1, state: AlarmState = AlarmState.Done, at: String = "2026-11-05T06:00:00Z", title: String? = "Gym", snoozes: Int = 0, lateBy: Duration? = null, )</ID>
+    <ID>LongParameterList:Home.kt$( now: Instant, zone: ZoneId, alarms: List&lt;AlarmInstance&gt;, record: PlannerRecord, calendars: List&lt;DeviceCalendar&gt;, notificationsAllowed: Boolean = true, )</ID>
+    <ID>LongParameterList:News.kt$NewsTestPlayer$( speech: SpeechOutput, podcast: PodcastOutput, timers: RingTimers, wakeLock: RingWakeLock, focus: AudioFocusHold, private val calls: CallWatch, private val now: () -&gt; Instant, )</ID>
+    <ID>LongParameterList:PlannerEngine.kt$PlannerEngine$( private val planner: PlannerRepository, private val settings: SettingsRepository, private val calendars: CalendarRepository, private val alarms: AlarmRepository, private val alarmEngine: AlarmEngine, private val effects: PlannerEffects, private val lock: EngineLock, private val now: () -&gt; Instant, )</ID>
+    <ID>LongParameterList:Ringing.kt$AlarmRinger$( private val sound: AlarmSound, private val vibration: AlarmVibration, private val timers: RingTimers, private val wakeLock: RingWakeLock, private val audio: RingAudio, /** The ring timeout ran out for these alarms. Alarms that joined later have a new timeout. */ private val onTimeout: (List&lt;Long&gt;) -&gt; Unit, private val onChanged: (List&lt;AlarmInstance&gt;) -&gt; Unit, /** The ringing went on past its timeout, and the ringer ended it on its own. */ private val onHardStop: (List&lt;AlarmInstance&gt;) -&gt; Unit = {}, /** The service did not come up in time, so the sound starts without it. */ private val onForegroundLate: () -&gt; Unit = {}, )</ID>
+    <ID>LongParameterList:Ringing.kt$FallbackSound$( private val sources: (SoundRef) -&gt; List&lt;S&gt;, private val lastResort: S, private val output: SoundOutput&lt;S&gt;, private val worker: SoundWorker, private val timers: RingTimers, /** No source is left, so the alarm stays silent. */ private val onExhausted: () -&gt; Unit, private val prepareLimit: Duration = Duration.ofSeconds(5), )</ID>
+    <ID>LongParameterList:WakeUp.kt$WakeUpDirector$( private val speech: SpeechOutput, private val podcast: PodcastOutput, private val feeds: NewsFetcher, private val timers: RingTimers, private val wakeLock: RingWakeLock, private val focus: AudioFocusHold, private val calls: CallWatch, private val now: () -&gt; Instant, private val report: (Long, AlarmEvent) -&gt; Unit, private val onChanged: (WakeUpStatus) -&gt; Unit, /** * Told about a feed that could not be had (no network, no feed, nothing in it), after which that is said. Without it, * the news just ends, as for the test on screen 6, which shows why itself. */ private val onNewsUnavailable: ((NewsSource) -&gt; Unit)? = null, /** The weather after the feed. Without it, there is none, as for the test on screen 6. */ private val forecasts: WeatherFetcher = NO_WEATHER, )</ID>
+    <ID>MagicNumber:AlarmSettings.kt$10</ID>
+    <ID>MagicNumber:AlarmSettings.kt$120</ID>
+    <ID>MagicNumber:AlarmSettings.kt$15</ID>
+    <ID>MagicNumber:AlarmSettings.kt$20</ID>
+    <ID>MagicNumber:AlarmSettings.kt$3</ID>
+    <ID>MagicNumber:AlarmSettings.kt$30</ID>
+    <ID>MagicNumber:AlarmSettings.kt$300</ID>
+    <ID>MagicNumber:AlarmSettings.kt$5</ID>
+    <ID>MagicNumber:AlarmSettings.kt$60</ID>
+    <ID>MagicNumber:AlarmStateMachine.kt$60</ID>
+    <ID>MagicNumber:Diagnostics.kt$5</ID>
+    <ID>MagicNumber:Model.kt$WeatherSource$180.0</ID>
+    <ID>MagicNumber:Model.kt$WeatherSource$90.0</ID>
+    <ID>MagicNumber:News.kt$500</ID>
+    <ID>MagicNumber:News.kt$5000</ID>
+    <ID>MagicNumber:Planner.kt$48</ID>
+    <ID>MagicNumber:PlanningSchedule.kt$5</ID>
+    <ID>MagicNumber:Retention.kt$7</ID>
+    <ID>MagicNumber:Ringing.kt$FallbackSound$5</ID>
+    <ID>MagicNumber:SoundPreview.kt$10</ID>
+    <ID>MagicNumber:WakeUp.kt$ForegroundGate$3</ID>
+    <ID>MagicNumber:Weather.kt$11</ID>
+    <ID>MagicNumber:Weather.kt$18</ID>
+    <ID>MagicNumber:Weather.kt$3</ID>
+    <ID>MagicNumber:Weather.kt$45</ID>
+    <ID>MagicNumber:Weather.kt$48</ID>
+    <ID>MagicNumber:Weather.kt$51</ID>
+    <ID>MagicNumber:Weather.kt$53</ID>
+    <ID>MagicNumber:Weather.kt$55</ID>
+    <ID>MagicNumber:Weather.kt$56</ID>
+    <ID>MagicNumber:Weather.kt$57</ID>
+    <ID>MagicNumber:Weather.kt$61</ID>
+    <ID>MagicNumber:Weather.kt$63</ID>
+    <ID>MagicNumber:Weather.kt$65</ID>
+    <ID>MagicNumber:Weather.kt$66</ID>
+    <ID>MagicNumber:Weather.kt$67</ID>
+    <ID>MagicNumber:Weather.kt$71</ID>
+    <ID>MagicNumber:Weather.kt$73</ID>
+    <ID>MagicNumber:Weather.kt$75</ID>
+    <ID>MagicNumber:Weather.kt$77</ID>
+    <ID>MagicNumber:Weather.kt$8</ID>
+    <ID>MagicNumber:Weather.kt$80</ID>
+    <ID>MagicNumber:Weather.kt$81</ID>
+    <ID>MagicNumber:Weather.kt$82</ID>
+    <ID>MagicNumber:Weather.kt$85</ID>
+    <ID>MagicNumber:Weather.kt$86</ID>
+    <ID>MagicNumber:Weather.kt$89</ID>
+    <ID>MagicNumber:Weather.kt$95</ID>
+    <ID>MagicNumber:Weather.kt$96</ID>
+    <ID>MagicNumber:Weather.kt$99</ID>
+    <ID>MatchingDeclarationName:AlarmTexts.kt$NotificationText</ID>
+    <ID>MaxLineLength:AlarmEngine.kt$AlarmEngine$*</ID>
+    <ID>MaxLineLength:AlarmEngine.kt$AlarmEngine$alarms.all().filter { (it.state == AlarmState.Scheduled || it.state == AlarmState.Snoozed) &amp;&amp; it.triggerAt &gt; time }</ID>
+    <ID>MaxLineLength:AlarmEngine.kt$AlarmEngine$if (event is AlarmEvent.Fire &amp;&amp; AlarmAction.PostLateNotification in actions) copy(lateBy = event.lateBy) else this</ID>
+    <ID>MaxLineLength:AlarmEngine.kt$AlarmEngine$instance.copy(triggerAt = now().truncatedTo(ChronoUnit.MINUTES).plusSeconds(action.minutes * SECONDS_PER_MINUTE))</ID>
+    <ID>MaxLineLength:AlarmEngineTest.kt$AlarmEngineTest$AlarmInstance(1, AlarmKey.forEvent(1, future), future, AlarmState.Ringing, 0, false, snapshot(speakReason = false, news = NEWS))</ID>
+    <ID>MaxLineLength:AlarmEngineTest.kt$AlarmEngineTest$fun</ID>
+    <ID>MaxLineLength:AlarmEngineTest.kt$AlarmEngineTest$private</ID>
+    <ID>MaxLineLength:AlarmScreen.kt$*</ID>
+    <ID>MaxLineLength:AlarmScreen.kt$?.</ID>
+    <ID>MaxLineLength:AlarmSettings.kt$"Playing at the phone's alarm volume, without the ramp or the maximum volume. Stops after ${SOUND_PREVIEW_LIMIT.seconds} s."</ID>
+    <ID>MaxLineLength:AlarmSettings.kt$/** No option is silent: an alarm nobody can hear is worse than none. 100% sets the phone's stream to its top, "Not set" leaves it. */</ID>
+    <ID>MaxLineLength:AlarmSettingsTest.kt$AlarmSettingsTest$assertEquals("Alarms may be too quiet to wake you. Turn it up in the phone's sound settings, or set a maximum volume below.", banner.body)</ID>
+    <ID>MaxLineLength:AlarmStateMachine.kt$AlarmState.Scheduled, AlarmState.Ringing, AlarmState.Snoozed, AlarmState.Announcing, AlarmState.NewsPlaying -&gt; false</ID>
+    <ID>MaxLineLength:AlarmStateMachine.kt$private</ID>
+    <ID>MaxLineLength:AlarmStateMachineTest.kt$AlarmStateMachineTest$dynamicTest</ID>
+    <ID>MaxLineLength:AlarmStateMachineTest.kt$AlarmStateMachineTest$private</ID>
+    <ID>MaxLineLength:AlarmStateMachineTest.kt$AlarmStateMachineTest$private fun g4(c: AlarmContext)</ID>
+    <ID>MaxLineLength:AlarmStateMachineTest.kt$AlarmStateMachineTest$private val states = listOf(Scheduled, Ringing, Snoozed, Announcing, NewsPlaying, Done, Unanswered, Cancelled, Missed)</ID>
+    <ID>MaxLineLength:AlarmStateMachineTest.kt$AlarmStateMachineTest$private val toAnnouncing = Transition&lt;AlarmState, AlarmAction&gt;(Announcing, listOf(LeaveAlarmService, CancelAlarm, StartAnnouncement))</ID>
+    <ID>MaxLineLength:AlarmStateMachineTest.kt$AlarmStateMachineTest$private val toDone = Transition&lt;AlarmState, AlarmAction&gt;(Done, listOf(LeaveAllServices, CancelAlarm, RemoveNotifications))</ID>
+    <ID>MaxLineLength:AlarmStateMachineTest.kt$AlarmStateMachineTest$private val toMissed = Transition&lt;AlarmState, AlarmAction&gt;(Missed, listOf(LeaveAlarmService, RemoveNotifications, PostMissedNotification))</ID>
+    <ID>MaxLineLength:AlarmStateMachineTest.kt$AlarmStateMachineTest$private val toNewsPlaying = Transition&lt;AlarmState, AlarmAction&gt;(NewsPlaying, listOf(LeaveAlarmService, CancelAlarm, StartNews))</ID>
+    <ID>MaxLineLength:AlarmStateMachineTest.kt$AlarmStateMachineTest$private val toRingingLate = Transition&lt;AlarmState, AlarmAction&gt;(Ringing, listOf(JoinAlarmService, PostLateNotification))</ID>
+    <ID>MaxLineLength:AlarmStateMachineTest.kt$AlarmStateMachineTest$private val toUnanswered = Transition&lt;AlarmState, AlarmAction&gt;(Unanswered, listOf(LeaveAlarmService, CancelAlarm, PostUnansweredNotification))</ID>
+    <ID>MaxLineLength:AlarmTexts.kt$"${subject(alarm)} at ${originalTime(alarm, zone)} rang past its time and NextAlarm couldn't end it the normal way."</ID>
+    <ID>MaxLineLength:AlarmTexts.kt$"“${source.title ?: feedFallbackName(source.url)}” couldn't be loaded after the alarm. Check the phone's connection, "</ID>
+    <ID>MaxLineLength:AlarmTextsTest.kt$AlarmTextsTest$"An alarm calendar is no longer on this phone. Alarms already planned will still ring. Untick it under Alarm calendars."</ID>
+    <ID>MaxLineLength:AlarmTextsTest.kt$AlarmTextsTest$"“Der Tag” couldn't be loaded after the alarm. Check the phone's connection, or test the feed in NextAlarm's settings."</ID>
+    <ID>MaxLineLength:AlarmTextsTest.kt$AlarmTextsTest$NotificationText("An alarm didn't ring", "“Brunch with Lea” at 06:45 was missed because the phone was off.")</ID>
+    <ID>MaxLineLength:AlarmTextsTest.kt$AlarmTextsTest$NotificationText("An alarm wasn't answered", "An alarm at 06:45 rang twice with no response. It won't ring again.")</ID>
+    <ID>MaxLineLength:AlarmTextsTest.kt$AlarmTextsTest$NotificationText("An alarm wasn't answered", "“Gym” at 06:45 rang twice with no response. It won't ring again.")</ID>
+    <ID>MaxLineLength:CalendarSync.kt$CalendarSync$*</ID>
+    <ID>MaxLineLength:CalendarSyncTest.kt$CalendarSyncTest$private val special = DeviceCalendar(CalendarId(2), "Special cases", "me@cloud.example", "bitfire.at.davdroid", null)</ID>
+    <ID>MaxLineLength:Diagnostics.kt$.</ID>
+    <ID>MaxLineLength:Diagnostics.kt$val result = if (failure != null) "Failed: ${failureReason(failure)}" else "Found ${alarmCount(run.alarmCount ?: 0)}"</ID>
+    <ID>MaxLineLength:DiagnosticsTest.kt$DiagnosticsTest$)</ID>
+    <ID>MaxLineLength:DiagnosticsTest.kt$DiagnosticsTest$PlannerRecord(PlannerState.FailSafe, 3, consecutiveFailures = 2, lastRun = failed(PlanningFailure.READ_FAILED))</ID>
+    <ID>MaxLineLength:DiagnosticsTest.kt$DiagnosticsTest$PlanningFailure.APPLY_FAILED to listOf("the alarms couldn't be updated", "NextAlarm keeps trying. If this lasts, restart the phone.")</ID>
+    <ID>MaxLineLength:DiagnosticsTest.kt$DiagnosticsTest$PlanningFailure.NO_CALENDAR to listOf("no alarm calendar is chosen", "Choose an alarm calendar in the settings to fix it.")</ID>
+    <ID>MaxLineLength:DiagnosticsTest.kt$DiagnosticsTest$PlanningFailure.NO_PERMISSION to listOf("calendar permission was removed", "Allow calendar access again to fix it.")</ID>
+    <ID>MaxLineLength:DiagnosticsTest.kt$DiagnosticsTest$assertEquals("Event moved or deleted before it rang" to OutcomeKind.CANCELLED, cancelled.outcome to cancelled.kind)</ID>
+    <ID>MaxLineLength:DiagnosticsTest.kt$DiagnosticsTest$assertEquals("No longer on this phone. Untick and choose again", calendarFact(both, emptyList(), PlanningFailure.CALENDAR_GONE))</ID>
+    <ID>MaxLineLength:DiagnosticsTest.kt$DiagnosticsTest$assertEquals("No longer on this phone. Untick and choose again", calendarFact(one, emptyList(), PlanningFailure.CALENDAR_GONE))</ID>
+    <ID>MaxLineLength:DiagnosticsTest.kt$DiagnosticsTest$val model = buildDiagnostics(record(PlannerState.Planned), listOf(alarm()), now, zone, "NextAlarm · DAVx⁵", true)</ID>
+    <ID>MaxLineLength:Fakes.kt$FakeCalendarRepository$/** If set, what each calendar on the phone holds: a run gets what the calendars it asks for hold, and others are gone. */</ID>
+    <ID>MaxLineLength:FeedParser.kt$"http://apache.org/xml/features/disallow-doctype-decl" to true</ID>
+    <ID>MaxLineLength:FeedParser.kt$"http://apache.org/xml/features/nonvalidating/load-external-dtd" to false</ID>
+    <ID>MaxLineLength:FeedParser.kt$"http://xml.org/sax/features/external-general-entities" to false</ID>
+    <ID>MaxLineLength:FeedParser.kt$"http://xml.org/sax/features/external-parameter-entities" to false</ID>
+    <ID>MaxLineLength:FeedParser.kt$FeedHandler$/** The first of equally new episodes wins, so a feed without dates gets its first one: feeds put the newest first. */</ID>
+    <ID>MaxLineLength:FeedParser.kt$private const val CONTENT = "http://purl.org/rss/1.0/modules/content/" // NOSONAR: an XML namespace name, which is never connected to.</ID>
+    <ID>MaxLineLength:FeedParser.kt$private const val DUBLIN_CORE = "http://purl.org/dc/elements/1.1/" // NOSONAR: an XML namespace name, which is never connected to.</ID>
+    <ID>MaxLineLength:FeedParser.kt$private const val ITUNES = "http://www.itunes.com/dtds/podcast-1.0.dtd" // NOSONAR: an XML namespace name, which is never connected to.</ID>
+    <ID>MaxLineLength:FeedParser.kt$private const val LEXICAL_HANDLER = "http://xml.org/sax/properties/lexical-handler" // NOSONAR: an XML namespace name, which is never connected to.</ID>
+    <ID>MaxLineLength:FeedParser.kt$private const val RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#" // NOSONAR: an XML namespace name, which is never connected to.</ID>
+    <ID>MaxLineLength:FeedParser.kt$private val HIDDEN_ELEMENT = Regex("&lt;(script|style)\\b[^&gt;]*&gt;.*?&lt;/\\1\\s*&gt;", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$"""&lt;?xml version="1.0"?&gt;&lt;rss version="2.0" xmlns:itunes="$ITUNES" xmlns:content="$CONTENT"&gt;&lt;channel&gt;$channel$items&lt;/channel&gt;&lt;/rss&gt;"""</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$"""&lt;feed xmlns="http://www.w3.org/2005/Atom"&gt;&lt;entry&gt;&lt;title&gt;E&lt;/title&gt;&lt;link rel="enclosure" type="audio/mpeg"/&gt;&lt;/entry&gt;&lt;/feed&gt;"""</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$PodcastEpisode("Newest", "https://cdn.example/a.mp3", Duration.ofSeconds(1110), Instant.parse("2026-11-07T05:00:00Z"))</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$assertNull(parse(rss("&lt;item&gt;&lt;title&gt;A&lt;/title&gt;${enclosure("https://c.example/a.mp4", "video/mp4")}&lt;/item&gt;"))?.latestEpisode)</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$parse(rss("&lt;item&gt;&lt;title&gt;A &amp;amp;amp; B&lt;/title&gt;&lt;description&gt;&lt;![CDATA[&lt;p&gt;One&amp;nbsp;&lt;b&gt;two&lt;/b&gt;&lt;/p&gt;&lt;script&gt;evil()&lt;/script&gt;]]&gt;&lt;/description&gt;&lt;/item&gt;"))</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$parse(rss("&lt;item&gt;&lt;title&gt;A&lt;/title&gt;&lt;description&gt;Short&lt;/description&gt;&lt;content:encoded&gt;Full&lt;/content:encoded&gt;&lt;/item&gt;"))</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$val</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$val atom = """&lt;?xml version="1.0"?&gt;&lt;feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de-AT"&gt;&lt;title&gt;T&lt;/title&gt;&lt;/feed&gt;"""</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$val feed = assertNotNull(parse(rss("""&lt;item xmlns:m="urn:media"&gt;&lt;title&gt;A&lt;/title&gt;&lt;m:title&gt;B&lt;/m:title&gt;&lt;/item&gt;""")))</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$val feed = assertNotNull(parse(rss("&lt;item&gt;&lt;description&gt;Only text&lt;/description&gt;&lt;/item&gt;&lt;item&gt;&lt;link&gt;x&lt;/link&gt;&lt;/item&gt;")))</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$val feed = assertNotNull(parse(rss("&lt;item&gt;&lt;title&gt;A&lt;/title&gt;&lt;content:encoded&gt;&lt;![CDATA[&lt;p&gt;Full&lt;/p&gt;]]&gt;&lt;/content:encoded&gt;&lt;/item&gt;")))</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$val feed = assertNotNull(parse(rss("&lt;item&gt;&lt;title&gt;A&lt;/title&gt;&lt;item&gt;&lt;title&gt;B&lt;/title&gt;&lt;/item&gt;&lt;title&gt;C&lt;/title&gt;&lt;/item&gt;")))</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$val feed = parse(rss("&lt;item&gt;&lt;title&gt;First&lt;/title&gt;${enclosure()}&lt;/item&gt;&lt;item&gt;&lt;title&gt;Second&lt;/title&gt;${enclosure("https://c.example/b.mp3")}&lt;/item&gt;"))</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$val feed = parseFeed(rss("&lt;item&gt;&lt;title&gt;A&lt;/title&gt;&lt;/item&gt;").toByteArray(), "x", listOf("urn:unknown-feature" to true))</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$val item = "&lt;item&gt;&lt;title&gt;A&lt;/title&gt;" + enclosure(" https://c.example/first.mp3 ") + enclosure("https://c.example/second.mp3") + "&lt;/item&gt;"</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest$val xml = """&lt;!DOCTYPE rss [&lt;!ENTITY x SYSTEM "${secret.toURI()}"&gt;]&gt;&lt;rss&gt;&lt;channel&gt;&lt;title&gt;&amp;x;&lt;/title&gt;&lt;/channel&gt;&lt;/rss&gt;"""</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest.&lt;no name provided&gt;$override fun setFeature(name: String?, value: Boolean): Unit</ID>
+    <ID>MaxLineLength:FeedParserTest.kt$FeedParserTest.Companion$"""&lt;?xml version="1.0"?&gt;&lt;!DOCTYPE rss [&lt;!ENTITY x SYSTEM "file:///etc/passwd"&gt;]&gt;&lt;rss&gt;&lt;channel&gt;&lt;title&gt;&amp;x;&lt;/title&gt;&lt;/channel&gt;&lt;/rss&gt;"""</ID>
+    <ID>MaxLineLength:FeedTest.kt$FeedTest$assertEquals(FeedResult.Failed(failure), readFeed("https://a.example/", FakeDownloader(FeedDownload.Failed(failure))))</ID>
+    <ID>MaxLineLength:FeedTest.kt$FeedTest$val downloader = FakeDownloader(FeedDownload.Bytes("&lt;rss&gt;&lt;channel&gt;&lt;title&gt;A&lt;/title&gt;&lt;/channel&gt;&lt;/rss&gt;".toByteArray(), emptyList()))</ID>
+    <ID>MaxLineLength:FeedTest.kt$FeedTest$val result = readFeed("https://a.example/", FakeDownloader(FeedDownload.Bytes("&lt;html/&gt;".toByteArray(), emptyList())))</ID>
+    <ID>MaxLineLength:Fixtures.kt$fun</ID>
+    <ID>MaxLineLength:Home.kt$"An alarm calendar was no longer on this phone$at. $stillRing Untick it under $ALARM_CALENDARS_TITLE in the settings."</ID>
+    <ID>MaxLineLength:Home.kt$*</ID>
+    <ID>MaxLineLength:Home.kt$const</ID>
+    <ID>MaxLineLength:Home.kt$else</ID>
+    <ID>MaxLineLength:Home.kt$snoozedUntil = if (alarm.state == AlarmState.Snoozed) "Snoozed until ${formatTime(alarm.triggerAt, zone)}" else null</ID>
+    <ID>MaxLineLength:HomeTest.kt$HomeTest$"A ringing alarm can't show its screen or its Snooze and Dismiss buttons. Open NextAlarm to stop it. Allow "</ID>
+    <ID>MaxLineLength:HomeTest.kt$HomeTest$"An alarm calendar was no longer on this phone at 20:00. The alarms below will still ring, but nothing new "</ID>
+    <ID>MaxLineLength:HomeTest.kt$HomeTest$assertEquals("Checked today at 19:58.", home(record = checkedAt("2026-11-06T18:58:00Z"), calendars = emptyList()).footer)</ID>
+    <ID>MaxLineLength:HomeTest.kt$HomeTest$assertEquals("From the calendars “a”, “B”, “C” and 2 more.", home(calendars = three + named("D", 4) + named("E", 5)).footer)</ID>
+    <ID>MaxLineLength:HomeTest.kt$HomeTest$assertEquals("Other · me", calendarSummary(listOf(DeviceCalendar(CalendarId(5), "Other", "me", "com.example", null))))</ID>
+    <ID>MaxLineLength:HomeTest.kt$HomeTest$assertEquals(BannerText("No calendar chosen.", "Until you choose one, no alarm rings."), NO_CALENDAR_CHOSEN_BANNER)</ID>
+    <ID>MaxLineLength:HomeTest.kt$HomeTest$assertEquals(true, home(record = checkedAt("2026-11-04T18:58:00Z")).footer?.endsWith("Checked Wednesday at 19:58."))</ID>
+    <ID>MaxLineLength:HomeTest.kt$HomeTest$assertEquals(true, home(record = checkedAt("2026-11-05T18:58:00Z")).footer?.endsWith("Checked yesterday at 19:58."))</ID>
+    <ID>MaxLineLength:HomeTest.kt$HomeTest$private</ID>
+    <ID>MaxLineLength:HomeTest.kt$HomeTest$val banner = buildHome(now, zone, emptyList(), planned, listOf(davx), notificationsAllowed = false).notificationsOff</ID>
+    <ID>MaxLineLength:HomeTest.kt$HomeTest$val failed = PlanningRun(Instant.parse("2026-11-06T18:58:00Z"), Duration.ZERO, null, PlanningFailure.READ_FAILED)</ID>
+    <ID>MaxLineLength:Model.kt$Settings$*</ID>
+    <ID>MaxLineLength:News.kt$FeedFailure.InsecureFeed -&gt; "This RSS feed uses plain http, which NextAlarm only allows for podcasts. Use its https address."</ID>
+    <ID>MaxLineLength:News.kt$NewsTestPlayer$*</ID>
+    <ID>MaxLineLength:News.kt$NewsType.PODCAST -&gt; "The podcast was found, but its latest episode wouldn't play. Check the connection, then try again."</ID>
+    <ID>MaxLineLength:News.kt$NewsType.RSS -&gt; "The feed was found, but the phone couldn't read it aloud. Check its text-to-speech settings, then try again."</ID>
+    <ID>MaxLineLength:News.kt$playingLine(playing.feedName, playing.position, total, if (playing.started) fraction(playing.position, total) else null)</ID>
+    <ID>MaxLineLength:News.kt$return BannerText("This feed can't be used.", "${failureReason(FeedFailure.InsecureFeed)} ${untilItWorks(draft)}")</ID>
+    <ID>MaxLineLength:News.kt$return ValuePicker(languageLabel(chosen), (listOf&lt;String?&gt;(null) + tags).map { PickerOption(it, languageLabel(it)) })</ID>
+    <ID>MaxLineLength:NewsTest.kt$BuildNewsTest$DetectedFeedModel(NewsType.PODCAST, "Podcast · latest episode plays", "Der Tag", "Deutschlandfunk · today, 18 min")</ID>
+    <ID>MaxLineLength:NewsTest.kt$BuildNewsTest$assertEquals(DetectedFeedModel(NewsType.RSS, "RSS feed · read aloud", "tagesschau.de", "1 headline today"), detected)</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsBannerTest$"The feed was found, but the phone couldn't read it aloud. Check its text-to-speech settings, then try again. $end"</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsBannerTest$"The server answered “404 Not Found”. Check the address, then try again. Until it works, alarms skip the news."</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsBannerTest$assertEquals("The server can't be reached, or the phone has no connection.$end", failed(FeedFailure.Unreachable))</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsBannerTest$assertEquals("This isn't a web address: it has to start with https:// or http://.$end", failed(FeedFailure.InvalidAddress))</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsBannerTest$private val insecure = "This RSS feed uses plain http, which NextAlarm only allows for podcasts. Use its https address."</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsBannerTest$val banner = newsFailureBanner(NewsDraft(ADDRESS, saved = saved, check = NewsCheck.Failed(FeedFailure.InsecureFeed)))</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsBannerTest$val body = body(NewsCheck.Failed(FeedFailure.NotAFeed), NewsSource(NewsType.RSS, "https://www.example.org/feed"))</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsBannerTest$val expected = "The server answered “500”. Check the address, then try again. Until it works, alarms skip the news."</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsBannerTest$val model = buildNews(NewsDraft(ADDRESS, check = NewsCheck.Failed(FeedFailure.InsecureFeed)), null, AT_NOW, ZONE)</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsPauseAndLanguageTest$val model = buildNews(NewsDraft(pauseMillis = 2500, language = "de-DE"), null, NOW, ZoneOffset.UTC, listOf("de-DE"))</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsTestLineTest$assertEquals("Playing “Der Tag” · 1:00 of 15:00", newsTestLine(podcast(Duration.ofMinutes(1), null), AT_NOW).text)</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsTestPlayerTest$NewsTestPlayer(speech, podcast, timers, wakeLock, AudioFocusHold(focus) { _, _ -&gt; }, CallWatch(calls) { _, _ -&gt; }) { now }</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsWordingTest$assertEquals("1 headline today", headlinesDetail(entries(1, Instant.parse("2026-11-05T23:30:00Z")), TODAY, ZONE))</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsWordingTest$assertEquals("12 headlines today", headlinesDetail(entries(12, AT_NOW) + entries(3, AT_NOW.minus(Duration.ofDays(2))), TODAY, ZONE))</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsWordingTest$assertEquals("Deutschlandfunk", podcastDetail("Deutschlandfunk", EPISODE.copy(published = null, duration = null), TODAY, ZONE))</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsWordingTest$fun day(published: Instant)</ID>
+    <ID>MaxLineLength:NewsTest.kt$NewsWordingTest$fun length(duration: Duration)</ID>
+    <ID>MaxLineLength:Planner.kt$*</ID>
+    <ID>MaxLineLength:PlannerEngine.kt$PlannerEngine$is PlanCommand.Refresh -&gt; alarmEngine.handle(command.instanceId, AlarmEvent.Refresh(command.snapshot))</ID>
+    <ID>MaxLineLength:PlannerEngineTest.kt$PlannerEngineTest$fun</ID>
+    <ID>MaxLineLength:PlannerStateMachineTest.kt$PlannerStateMachineTest$private val toFailSafe = Transition&lt;PlannerState, PlannerAction&gt;(FailSafe, listOf(ShowFailSafeWarning, ScheduleRetry))</ID>
+    <ID>MaxLineLength:PlannerStateMachineTest.kt$PlannerStateMachineTest$private val toPlanning = Transition&lt;PlannerState, PlannerAction&gt;(Planning, listOf(CancelPlanningJob, StartPlanningJob(6)))</ID>
+    <ID>MaxLineLength:PlannerTest.kt$DiffTest$assertEquals(emptyList(), diff(planWithEntry, listOf(instance(state, snapshot = old)), NOW), "in plan: $state")</ID>
+    <ID>MaxLineLength:PlannerTest.kt$DiffTest$assertEquals(listOf(PlanCommand.Create(entry)), diff(planWithEntry, listOf(instance(AlarmState.Cancelled)), NOW))</ID>
+    <ID>MaxLineLength:PlannerTest.kt$DiffTest$private</ID>
+    <ID>MaxLineLength:PlannerTest.kt$DiffTest$private val startedStates = listOf(AlarmState.Ringing, AlarmState.Snoozed, AlarmState.Announcing, AlarmState.NewsPlaying)</ID>
+    <ID>MaxLineLength:PlannerTest.kt$PlannerTest$private</ID>
+    <ID>MaxLineLength:RecoveryTest.kt$RecoveryTest$assertEquals(listOf&lt;RecoveryStep&gt;(RecoveryStep.Send(1, AlarmEvent.Fire(Duration.ZERO))), steps(AlarmState.Ringing, future))</ID>
+    <ID>MaxLineLength:RecoveryTest.kt$RecoveryTest$val alarms = listOf(alarm(AlarmState.Scheduled, future, 1), alarm(AlarmState.Done, past, 2), alarm(AlarmState.Ringing, past, 3))</ID>
+    <ID>MaxLineLength:Ringing.kt$*</ID>
+    <ID>MaxLineLength:Ringing.kt$AlarmRinger$*</ID>
+    <ID>MaxLineLength:Ringing.kt$AlarmRinger.Companion$/** Far longer than storing a state takes, and within the margin of the wake lock, so that the CPU is awake for it. */</ID>
+    <ID>MaxLineLength:Ringing.kt$AlarmVolumeKeeper$*</ID>
+    <ID>MaxLineLength:Ringing.kt$AudioFocusHold$*</ID>
+    <ID>MaxLineLength:Ringing.kt$FallbackSound$*</ID>
+    <ID>MaxLineLength:Ringing.kt$SavedAlarmVolume$/** The user's alarm volume while an alarm has changed it. It has to survive a crash and a reboot, before the first unlock too. */</ID>
+    <ID>MaxLineLength:Ringing.kt$SoundOutput$*</ID>
+    <ID>MaxLineLength:RingingTest.kt$AlarmRingerTest$/** Android lets the service start at once. These tests are about what comes after that, unless they say otherwise. */</ID>
+    <ID>MaxLineLength:RingingTest.kt$AlarmRingerTest$assertEquals(AlarmState.Done, transition(alarm.state, AlarmEvent.Dismiss, AlarmContext(alarm.autoSnoozed, alarm.snapshot)).state)</ID>
+    <ID>MaxLineLength:RingingTest.kt$AlarmRingerTest$assertEquals(AlarmState.Unanswered, transition(alarm.state, AlarmEvent.RingTimeout, AlarmContext(alarm.autoSnoozed, alarm.snapshot)).state)</ID>
+    <ID>MaxLineLength:RingingTest.kt$FallbackSoundTest$assertEquals(listOf("prepare:file", "start:file:1.0", "release:file", "prepare:system", "start:system:1.0"), output.log)</ID>
+    <ID>MaxLineLength:RingingTest.kt$FallbackSoundTest$listOf("prepare:file", "start:file:0.0", "gain:file:0.25", "release:file", "prepare:system", "start:system:0.25")</ID>
+    <ID>MaxLineLength:SoundPreview.kt$SoundPreview$*</ID>
+    <ID>MaxLineLength:SoundPreview.kt$SoundPreview$// `FallbackSound` reports with its own lock held, so the end is handled on a turn of its own, and not under that lock.</ID>
+    <ID>MaxLineLength:WakeUp.kt$ForegroundGate$*</ID>
+    <ID>MaxLineLength:WakeUp.kt$SpeechOutput$*</ID>
+    <ID>MaxLineLength:WakeUp.kt$WakeUpDirector$*</ID>
+    <ID>MaxLineLength:WakeUp.kt$WakeUpDirector$/** It is over for this alarm, for whichever reason. An alarm that was not in the automation has nothing to leave. */</ID>
+    <ID>MaxLineLength:WakeUp.kt$WakeUpDirector$/** Reporting the same state twice does nothing, so a mode that changes from one kind of call to another is no event here. */</ID>
+    <ID>MaxLineLength:WakeUp.kt$WakeUpDirector$/** Silence would sound like a fault, so the failure is said, in the phone's language, as the app's own words are. */</ID>
+    <ID>MaxLineLength:WakeUp.kt$WakeUpDirector$private fun speechLimit(text: String): Duration</ID>
+    <ID>MaxLineLength:WakeUp.kt$WakeUpDirector$source.type == NewsType.PODCAST || feed.entries.isEmpty() -&gt; afterPause(current) { unavailable(current, source) }</ID>
+    <ID>MaxLineLength:WakeUp.kt$WakeUpDirector.Companion$/** How long the weather may still take after the feed has ended. Most of its time it had while the feed played. */</ID>
+    <ID>MaxLineLength:WakeUpDirectorTest.kt$WakeUpDirectorTest$WakeUpPlaying.PlayingPodcast("Der Tag", "Deutschlandfunk", episode.title, false, Duration.ZERO, episode.duration, limit)</ID>
+    <ID>MaxLineLength:WakeUpDirectorTest.kt$WakeUpDirectorTest$WakeUpPlaying.PlayingPodcast("Der Tag", "Deutschlandfunk", episode.title, true, Duration.ofSeconds(90), Duration.ofMinutes(20), limit)</ID>
+    <ID>MaxLineLength:WakeUpDirectorTest.kt$WakeUpDirectorTest$fun</ID>
+    <ID>MaxLineLength:WakeUpDirectorTest.kt$WakeUpDirectorTest$private val episode = PodcastEpisode("Der Tag, 6 November", "https://cdn.example/a.mp3", Duration.ofMinutes(18), null)</ID>
+    <ID>MaxLineLength:WakeUpDirectorTest.kt$WakeUpDirectorTest$private val podcastSource = NewsSource(NewsType.PODCAST, "https://pod.example/feed", maxMinutes = 15, pauseMillis = 0)</ID>
+    <ID>MaxLineLength:WakeUpDirectorTest.kt$WakeUpDirectorTest.FakeTimers$/** Timers fire when the test says so. A cancelled one is gone, but its block can still be run, as if it was too late. */</ID>
+    <ID>MaxLineLength:WakeUpScreen.kt$/** For a notification that cannot be about anything yet, because Android demands one before there is something to show. */</ID>
+    <ID>MaxLineLength:WakeUpScreen.kt$fun</ID>
+    <ID>MaxLineLength:WakeUpScreen.kt$is WakeUpPlaying.GettingNews -&gt; NowPlayingModel(PlayingKind.NEWS, "Getting the news", playing.source, null, null, null)</ID>
+    <ID>MaxLineLength:WakeUpScreenTest.kt$WakeUpScreenTest$NowPlayingModel(PlayingKind.NEWS, "Reading the news · tagesschau.de", "Headline 3 of 12", "1:48", "up to 15:00", 0.12f)</ID>
+    <ID>MaxLineLength:WakeUpScreenTest.kt$WakeUpScreenTest$NowPlayingModel(PlayingKind.PODCAST, "Podcast · Deutschlandfunk", "Der Tag, 6 November", "4:12", "18:30", 252f / 1110)</ID>
+    <ID>MaxLineLength:WakeUpScreenTest.kt$WakeUpScreenTest$NowPlayingModel(PlayingKind.SPEECH, "Speaking the titles", "2 of 3: Take morning medication", "0:00", null, null)</ID>
+    <ID>MaxLineLength:WakeUpScreenTest.kt$WakeUpScreenTest$assertEquals(NotificationText("NextAlarm", "Good evening"), wakeUpPlaceholderText(Instant.parse("2026-11-07T20:45:00Z"), zone))</ID>
+    <ID>MaxLineLength:WakeUpScreenTest.kt$WakeUpScreenTest$assertEquals(NotificationText("Playing: Der Tag", "Deutschlandfunk podcast · stops by 06:16 at the latest"), text(playing))</ID>
+    <ID>MaxLineLength:WakeUpScreenTest.kt$WakeUpScreenTest$assertEquals(NotificationText("The feed isn't available", "Der Tag"), text(WakeUpPlaying.NewsUnavailable("Der Tag")))</ID>
+    <ID>MaxLineLength:WakeUpScreenTest.kt$WakeUpScreenTest$model(WakeUpPlaying.PlayingPodcast("Der Tag", null, "E", true, Duration.ofSeconds(90), null, limit)).playing</ID>
+    <ID>MaxLineLength:WakeUpScreenTest.kt$WakeUpScreenTest$model(WakeUpPlaying.PlayingPodcast("P", "A", "E", false, Duration.ZERO, Duration.ofSeconds(1110), limit)).playing</ID>
+    <ID>MaxLineLength:WakeUpScreenTest.kt$WakeUpScreenTest$val evening = wakeUpScreenModel(Instant.parse("2026-11-07T20:45:00Z"), zone, WakeUpStatus(listOf("Gym"), null, null))</ID>
+    <ID>MaxLineLength:WakeUpScreenTest.kt$WakeUpScreenTest$val over = WakeUpPlaying.PlayingPodcast("P", "A", "E", true, Duration.ofMinutes(20), Duration.ofMinutes(18), limit)</ID>
+    <ID>MaxLineLength:Weather.kt$*</ID>
+    <ID>MaxLineLength:Weather.kt$suspend</ID>
+    <ID>MaxLineLength:WeatherSettingsTest.kt$WeatherSettingsTest$assertEquals("Sunny.", buildWeather(WeatherDraft(saved = WEATHER, preview = WeatherPreview.Said("Sunny."))).previewLine)</ID>
+    <ID>MaxLineLength:WeatherSettingsTest.kt$WeatherSettingsTest$assertEquals(WEATHER_PREVIEW_FAILED, buildWeather(WeatherDraft(saved = WEATHER, preview = WeatherPreview.Failed)).previewLine)</ID>
+    <ID>MaxLineLength:WeatherSettingsTest.kt$WeatherSettingsTest$assertEquals(listOf("Berlin, Land Berlin, Germany"), buildWeather(WeatherDraft(search = PlaceSearch.Found(listOf(berlin)))).places)</ID>
+    <ID>MaxLineLength:WeatherTest.kt$WeatherTest$assertEquals("Springfield, Illinois, United States", WeatherPlace("Springfield", "Illinois", "United States", 0.0, 0.0).label)</ID>
+    <ID>MaxLineLength:WeatherTest.kt$WeatherTest$assertTrue(forecastSentence("Berlin", forecast.copy(rainChance = 80), "en").endsWith("with an 80 percent chance of rain."))</ID>
+    <ID>MaxLineLength:WeatherTest.kt$WeatherTest$val codes = listOf(0, 1, 2, 3, 45, 48, 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 71, 73, 75, 77, 80, 81, 82, 85, 86, 95, 96, 99)</ID>
+    <ID>MaxLineLength:WeatherTest.kt$WeatherTest$val spoken = spokenForecast(WEATHER.copy(useCurrentLocation = true, language = "de"), service, { Coordinates(1.0, 2.0) }, Locale.UK)</ID>
+    <ID>PropertyWrapping:AlarmStateMachineTest.kt$AlarmStateMachineTest$private val states = listOf(Scheduled, Ringing, Snoozed, Announcing, NewsPlaying, Done, Unanswered, Cancelled, Missed)</ID>
+    <ID>PropertyWrapping:AlarmStateMachineTest.kt$AlarmStateMachineTest$private val toAnnouncing = Transition&lt;AlarmState, AlarmAction&gt;(Announcing, listOf(LeaveAlarmService, CancelAlarm, StartAnnouncement))</ID>
+    <ID>PropertyWrapping:AlarmStateMachineTest.kt$AlarmStateMachineTest$private val toDone = Transition&lt;AlarmState, AlarmAction&gt;(Done, listOf(LeaveAllServices, CancelAlarm, RemoveNotifications))</ID>
+    <ID>PropertyWrapping:AlarmStateMachineTest.kt$AlarmStateMachineTest$private val toMissed = Transition&lt;AlarmState, AlarmAction&gt;(Missed, listOf(LeaveAlarmService, RemoveNotifications, PostMissedNotification))</ID>
+    <ID>PropertyWrapping:AlarmStateMachineTest.kt$AlarmStateMachineTest$private val toNewsPlaying = Transition&lt;AlarmState, AlarmAction&gt;(NewsPlaying, listOf(LeaveAlarmService, CancelAlarm, StartNews))</ID>
+    <ID>PropertyWrapping:AlarmStateMachineTest.kt$AlarmStateMachineTest$private val toRingingLate = Transition&lt;AlarmState, AlarmAction&gt;(Ringing, listOf(JoinAlarmService, PostLateNotification))</ID>
+    <ID>PropertyWrapping:AlarmStateMachineTest.kt$AlarmStateMachineTest$private val toUnanswered = Transition&lt;AlarmState, AlarmAction&gt;(Unanswered, listOf(LeaveAlarmService, CancelAlarm, PostUnansweredNotification))</ID>
+    <ID>PropertyWrapping:CalendarSyncTest.kt$CalendarSyncTest$private val special = DeviceCalendar(CalendarId(2), "Special cases", "me@cloud.example", "bitfire.at.davdroid", null)</ID>
+    <ID>PropertyWrapping:DiagnosticsTest.kt$DiagnosticsTest$val model = buildDiagnostics(record(PlannerState.Planned), listOf(alarm()), now, zone, "NextAlarm · DAVx⁵", true)</ID>
+    <ID>PropertyWrapping:FeedParser.kt$private val HIDDEN_ELEMENT = Regex("&lt;(script|style)\\b[^&gt;]*&gt;.*?&lt;/\\1\\s*&gt;", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))</ID>
+    <ID>PropertyWrapping:FeedParserTest.kt$FeedParserTest$val feed = assertNotNull(parse(rss("""&lt;item xmlns:m="urn:media"&gt;&lt;title&gt;A&lt;/title&gt;&lt;m:title&gt;B&lt;/m:title&gt;&lt;/item&gt;""")))</ID>
+    <ID>PropertyWrapping:FeedParserTest.kt$FeedParserTest$val feed = assertNotNull(parse(rss("&lt;item&gt;&lt;description&gt;Only text&lt;/description&gt;&lt;/item&gt;&lt;item&gt;&lt;link&gt;x&lt;/link&gt;&lt;/item&gt;")))</ID>
+    <ID>PropertyWrapping:FeedParserTest.kt$FeedParserTest$val feed = assertNotNull(parse(rss("&lt;item&gt;&lt;title&gt;A&lt;/title&gt;&lt;content:encoded&gt;&lt;![CDATA[&lt;p&gt;Full&lt;/p&gt;]]&gt;&lt;/content:encoded&gt;&lt;/item&gt;")))</ID>
+    <ID>PropertyWrapping:FeedParserTest.kt$FeedParserTest$val feed = assertNotNull(parse(rss("&lt;item&gt;&lt;title&gt;A&lt;/title&gt;&lt;item&gt;&lt;title&gt;B&lt;/title&gt;&lt;/item&gt;&lt;title&gt;C&lt;/title&gt;&lt;/item&gt;")))</ID>
+    <ID>PropertyWrapping:FeedParserTest.kt$FeedParserTest$val feed = parse(rss("&lt;item&gt;&lt;title&gt;First&lt;/title&gt;${enclosure()}&lt;/item&gt;&lt;item&gt;&lt;title&gt;Second&lt;/title&gt;${enclosure("https://c.example/b.mp3")}&lt;/item&gt;"))</ID>
+    <ID>PropertyWrapping:FeedParserTest.kt$FeedParserTest$val feed = parseFeed(rss("&lt;item&gt;&lt;title&gt;A&lt;/title&gt;&lt;/item&gt;").toByteArray(), "x", listOf("urn:unknown-feature" to true))</ID>
+    <ID>PropertyWrapping:FeedTest.kt$FeedTest$val downloader = FakeDownloader(FeedDownload.Bytes("&lt;rss&gt;&lt;channel&gt;&lt;title&gt;A&lt;/title&gt;&lt;/channel&gt;&lt;/rss&gt;".toByteArray(), emptyList()))</ID>
+    <ID>PropertyWrapping:FeedTest.kt$FeedTest$val result = readFeed("https://a.example/", FakeDownloader(FeedDownload.Bytes("&lt;html/&gt;".toByteArray(), emptyList())))</ID>
+    <ID>PropertyWrapping:HomeTest.kt$HomeTest$val failed = PlanningRun(Instant.parse("2026-11-06T18:58:00Z"), Duration.ZERO, null, PlanningFailure.READ_FAILED)</ID>
+    <ID>PropertyWrapping:NewsTest.kt$NewsBannerTest$val banner = newsFailureBanner(NewsDraft(ADDRESS, saved = saved, check = NewsCheck.Failed(FeedFailure.InsecureFeed)))</ID>
+    <ID>PropertyWrapping:NewsTest.kt$NewsBannerTest$val body = body(NewsCheck.Failed(FeedFailure.NotAFeed), NewsSource(NewsType.RSS, "https://www.example.org/feed"))</ID>
+    <ID>PropertyWrapping:NewsTest.kt$NewsBannerTest$val model = buildNews(NewsDraft(ADDRESS, check = NewsCheck.Failed(FeedFailure.InsecureFeed)), null, AT_NOW, ZONE)</ID>
+    <ID>PropertyWrapping:NewsTest.kt$NewsPauseAndLanguageTest$val model = buildNews(NewsDraft(pauseMillis = 2500, language = "de-DE"), null, NOW, ZoneOffset.UTC, listOf("de-DE"))</ID>
+    <ID>PropertyWrapping:PlannerStateMachineTest.kt$PlannerStateMachineTest$private val toFailSafe = Transition&lt;PlannerState, PlannerAction&gt;(FailSafe, listOf(ShowFailSafeWarning, ScheduleRetry))</ID>
+    <ID>PropertyWrapping:PlannerStateMachineTest.kt$PlannerStateMachineTest$private val toPlanning = Transition&lt;PlannerState, PlannerAction&gt;(Planning, listOf(CancelPlanningJob, StartPlanningJob(6)))</ID>
+    <ID>PropertyWrapping:PlannerTest.kt$DiffTest$private val startedStates = listOf(AlarmState.Ringing, AlarmState.Snoozed, AlarmState.Announcing, AlarmState.NewsPlaying)</ID>
+    <ID>PropertyWrapping:RecoveryTest.kt$RecoveryTest$val alarms = listOf(alarm(AlarmState.Scheduled, future, 1), alarm(AlarmState.Done, past, 2), alarm(AlarmState.Ringing, past, 3))</ID>
+    <ID>PropertyWrapping:WakeUpDirectorTest.kt$WakeUpDirectorTest$private val episode = PodcastEpisode("Der Tag, 6 November", "https://cdn.example/a.mp3", Duration.ofMinutes(18), null)</ID>
+    <ID>PropertyWrapping:WakeUpDirectorTest.kt$WakeUpDirectorTest$private val podcastSource = NewsSource(NewsType.PODCAST, "https://pod.example/feed", maxMinutes = 15, pauseMillis = 0)</ID>
+    <ID>PropertyWrapping:WakeUpScreenTest.kt$WakeUpScreenTest$val evening = wakeUpScreenModel(Instant.parse("2026-11-07T20:45:00Z"), zone, WakeUpStatus(listOf("Gym"), null, null))</ID>
+    <ID>PropertyWrapping:WeatherTest.kt$WeatherTest$val codes = listOf(0, 1, 2, 3, 45, 48, 51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 71, 73, 75, 77, 80, 81, 82, 85, 86, 95, 96, 99)</ID>
+    <ID>PropertyWrapping:WeatherTest.kt$WeatherTest$val spoken = spokenForecast(WEATHER.copy(useCurrentLocation = true, language = "de"), service, { Coordinates(1.0, 2.0) }, Locale.UK)</ID>
+    <ID>ReturnCount:FeedParser.kt$private fun isAudio(url: String, type: String?): Boolean</ID>
+    <ID>ReturnCount:Home.kt$fun calendarSummary(calendars: List&lt;DeviceCalendar&gt;): String</ID>
+    <ID>ReturnCount:News.kt$fun newsFailureBanner(draft: NewsDraft): BannerText?</ID>
+    <ID>ReturnCount:SoundPreview.kt$SoundPreview$@Synchronized fun play(sound: SoundRef, onStopped: () -&gt; Unit): SoundPreviewStatus</ID>
+    <ID>ReturnCount:WakeUp.kt$WakeUpDirector$private fun playing(): WakeUpPlaying?</ID>
+    <ID>TooGenericExceptionCaught:AlarmEngine.kt$Failures$failure: Exception</ID>
+    <ID>TooGenericExceptionCaught:PlannerEngine.kt$PlannerEngine$failure: Exception</ID>
+    <ID>TooGenericExceptionCaught:Ringing.kt$AlarmRinger$failure: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:Ringing.kt$AlarmVolumeKeeper$failure: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:Ringing.kt$AudioFocusHold$failure: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:Ringing.kt$CallWatch$failure: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:SoundPreview.kt$SoundPreview$failure: RuntimeException</ID>
+    <ID>TooManyFunctions:AlarmEngine.kt$AlarmEngine</ID>
+    <ID>TooManyFunctions:AlarmSettings.kt$de.drehtuer.nextalarm.domain.AlarmSettings.kt</ID>
+    <ID>TooManyFunctions:AlarmStateMachine.kt$de.drehtuer.nextalarm.domain.AlarmStateMachine.kt</ID>
+    <ID>TooManyFunctions:Diagnostics.kt$de.drehtuer.nextalarm.domain.Diagnostics.kt</ID>
+    <ID>TooManyFunctions:Home.kt$de.drehtuer.nextalarm.domain.Home.kt</ID>
+    <ID>TooManyFunctions:News.kt$de.drehtuer.nextalarm.domain.News.kt</ID>
+    <ID>TooManyFunctions:PlannerEngine.kt$PlannerEngine</ID>
+    <ID>TooManyFunctions:Ringing.kt$AlarmRinger</ID>
+    <ID>TooManyFunctions:Ringing.kt$FallbackSound&lt;S&gt; : AlarmSound</ID>
+    <ID>TooManyFunctions:WakeUp.kt$WakeUpDirector : WakeUpAutomation</ID>
+  </CurrentIssues>
+</SmellBaseline>
