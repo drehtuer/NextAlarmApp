@@ -38,7 +38,7 @@ jobs:
           key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
 
       - name: Build and test with coverage
-        run: ./gradlew coverageReports :app:assembleDebug :app:assembleDebugAndroidTest
+        run: ./gradlew ktlintCheck detekt lint coverageReports :app:assembleDebug :app:assembleDebugAndroidTest
 
       # Pull requests from forks have no access to the token, and neither do Dependabot's: its runs only get Dependabot
       # secrets. Their changes are analysed on main after the merge.
