@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-26.04
     # The shared build container, the same image as .devcontainer/devcontainer.json (docs/development.adoc).
     container:
-      image: ghcr.io/drehtuer/android:latest@sha256:ee7c8b27b0dff35a4991ece6f6f922f0a85e0ec1b3206520d94995ff8210f967
+      image: ghcr.io/drehtuer/android:latest@sha256:43f5160e306e24306d4b2f04e5741ae8ee5114ed324a940dadcba45b053db1bd
     env:
       # Java takes its home directory from the user database (/home/builder), not from $HOME (/github/home), so
       # Gradle's home is named here, where setup-gradle caches it too.
@@ -45,7 +45,7 @@ jobs:
       - if: matrix.build-mode == 'manual'
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
-      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
@@ -60,6 +60,6 @@ jobs:
           --no-daemon --no-build-cache --no-configuration-cache
           -Pkotlin.compiler.execution.strategy=in-process
 
-      - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           category: /language:${{ matrix.language }}
