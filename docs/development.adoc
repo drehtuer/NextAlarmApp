@@ -244,8 +244,14 @@ https://drehtuer.github.io/NextAlarmApp/ with https://antora.org/[Antora] and pu
 `release.yml` calls it once the release is published, as a release made by a workflow starts no other workflow, and it
 also runs for a release published by hand. It can also be started by hand under *Actions → Documentation → Run
 workflow*, for a branch or tag. On every pull request it only builds the site, so a broken page fails the pull request
-rather than the release. Before building, it validates every spec and change with the OpenSpec CLI
-(`openspec validate --all --strict`).
+rather than the release.
+
+The specs and changes are validated by link:../.github/workflows/docs-check.yml[`docs-check.yml`]
+(`openspec validate --all --strict`) on every pull request and push to `main`, with the OpenSpec CLI of the
+https://github.com/drehtuer/BuildContainers[docs image]. That workflow is managed centrally (by ansible-github) and
+also checks that every AsciiDoc file renders without warnings. Its result is the one that counts. The CLI pinned in
+`package-lock.json` is for checking locally; Renovate updates it and the image separately, so for a short while the two
+can differ.
 
 `.github/scripts/build-docs.sh` does the build, in the same build container as the app:
 
@@ -305,7 +311,10 @@ npx openspec validate --all --strict # what CI checks
 ----
 
 With Claude Code, the `openspec-propose`, `openspec-apply-change` and `openspec-archive-change` skills drive the same
-steps.
+steps. They are not part of the repository: each contributor installs them once per machine, for every project, with
+`npx openspec init --tools claude --scope global` in the repository after `npm ci`. That writes the skills to
+`~/.agents/skills/` and links them into `~/.claude/skills/`; it leaves `openspec/` as it is. `npx openspec update`
+brings them up to date after a new CLI version.
 
 == Releases
 

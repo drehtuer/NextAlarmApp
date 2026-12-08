@@ -27,8 +27,9 @@ values: what the app does, every UI string, every colour and size. `openspec/con
 them.
 * Every change of behaviour goes through an OpenSpec change in `openspec/changes/<change>/` (proposal, design if needed,
 tasks, and the spec deltas), made with the `openspec-propose` skill, implemented with `openspec-apply-change` and,
-once merged, archived with `openspec-archive-change`, which moves the deltas into the specs. A change that alters no
-behaviour (refactoring, tooling, documentation) sets `skip_specs: true` in its `.openspec.yaml`.
+once merged, archived with `openspec-archive-change`, which moves the deltas into the specs. The skills are installed per
+user, not in the repository (see `docs/development.adoc#specs-and-changes`). A change that alters no behaviour
+(refactoring, tooling, documentation) sets `skip_specs: true` in its `.openspec.yaml`.
 * Open work is the set of changes in `openspec/changes/` (`openspec list`); their `tasks.md` track progress. There is
 no separate TODO or status list.
 * Open questions go into the `design.md` of the change they belong to. A question that would change the specs is
@@ -36,7 +37,7 @@ answered before the tasks that depend on it.
 * Code refers to the spec of what it implements as `openspec/specs/<capability>/spec.md`, with the requirement's name
 where it helps.
 * Validate before committing: `npx openspec validate --all --strict` (after `npm ci`). CI runs the same check on every
-pull request.
+pull request (`docs-check.yml`).
 
 == Documentation
 

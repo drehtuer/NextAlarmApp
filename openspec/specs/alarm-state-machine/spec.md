@@ -469,7 +469,7 @@ Dismissing an alarm from its snooze notification SHALL start the wake-up automat
 - **THEN** the alarm enters `Announcing`
 
 ### Requirement: Missed alarms are never rung more than 60 minutes late
-A missed alarm SHALL be reported but never rung more than 60 minutes late, because ringing hours later is more harmful than useful. An alarm that rings late (up to 60 minutes) also gets a "late alarm" notification. `Missed` itself is terminal, but if the clock jumped and was corrected, the plan diff creates a new instance for an alarm whose time is still to come (see `alarm-planning`).
+A missed alarm SHALL be reported but never rung more than 60 minutes late, because ringing hours later is more harmful than useful. An alarm that rings more than 1 minute late (and at most 60 minutes late) also gets a "late alarm" notification. `Missed` itself is terminal, but if the clock jumped and was corrected, the plan diff creates a new instance for an alarm whose time is still to come (see `alarm-planning`).
 
 #### Scenario: Phone off over the alarm time
 - **WHEN** the phone was off and comes back on 3 hours after an alarm's trigger

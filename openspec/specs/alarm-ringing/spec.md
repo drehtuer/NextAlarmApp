@@ -234,7 +234,7 @@ How late an alarm rang SHALL be stored in `lateBy` for the history. Only a start
 - **THEN** its `lateBy` is not changed, so it does not seem late
 
 ### Requirement: Reporting notifications stay
-When an alarm ends, its "Alarm" and "Snoozed" notifications SHALL go, but "late alarm", "missed alarm" and "alarm not answered" SHALL remain until the user clears them. Their "Open history" action SHALL open the app until the history (screen 7) exists. "Missed alarm" and "alarm not answered" SHALL name the time of the event, taken from the alarm's own key, because a snooze moves the trigger time. The wording of all notifications is in `notifications`.
+When an alarm ends, its "Alarm" and "Snoozed" notifications SHALL go, but "late alarm", "missed alarm" and "alarm not answered" SHALL remain until the user clears them. "Missed alarm" and "alarm not answered" SHALL name the time of the event, taken from the alarm's own key, because a snooze moves the trigger time. The wording of all notifications is in `notifications`.
 
 #### Scenario: Alarm ends after ringing late
 - **WHEN** an alarm that rang late is dismissed
@@ -244,10 +244,6 @@ When an alarm ends, its "Alarm" and "Snoozed" notifications SHALL go, but "late 
 #### Scenario: Unanswered after a snooze
 - **WHEN** an alarm for 06:30 is snoozed automatically and then not answered
 - **THEN** the "alarm not answered" notification names 06:30, not the time the snooze ended
-
-#### Scenario: Open history
-- **WHEN** the user taps "Open history" on a reporting notification while the history screen does not exist
-- **THEN** the app opens
 
 ### Requirement: Alarm sound needs a running foreground service
 Alarm sound SHALL be played while the alarm foreground service runs. Android 17 hardens background audio: audio is silenced with no error of any kind unless the app has a visible activity or runs a foreground service. An app targeting API 37 also needs that service to have while-in-use capability, which a service started from the background usually does not get; this is waived for `USAGE_ALARM` streams if the app holds the exact alarm permission, which `USE_EXACT_ALARM` gives.

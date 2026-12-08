@@ -127,32 +127,32 @@
         <error line="283" column="136" source="standard:argument-list-wrapping" />
     </file>
     <file name="src/main/kotlin/de/drehtuer/nextalarm/domain/Home.kt">
-        <error line="30" column="5" source="standard:class-signature" />
         <error line="31" column="5" source="standard:class-signature" />
         <error line="32" column="5" source="standard:class-signature" />
-        <error line="32" column="31" source="standard:class-signature" />
-        <error line="36" column="5" source="standard:class-signature" />
+        <error line="33" column="5" source="standard:class-signature" />
+        <error line="33" column="31" source="standard:class-signature" />
         <error line="37" column="5" source="standard:class-signature" />
-        <error line="37" column="29" source="standard:class-signature" />
-        <error line="53" column="5" source="standard:class-signature" />
+        <error line="38" column="5" source="standard:class-signature" />
+        <error line="38" column="29" source="standard:class-signature" />
         <error line="54" column="5" source="standard:class-signature" />
-        <error line="54" column="22" source="standard:class-signature" />
-        <error line="59" column="5" source="standard:class-signature" />
+        <error line="55" column="5" source="standard:class-signature" />
+        <error line="55" column="22" source="standard:class-signature" />
         <error line="60" column="5" source="standard:class-signature" />
         <error line="61" column="5" source="standard:class-signature" />
-        <error line="61" column="25" source="standard:class-signature" />
-        <error line="72" column="35" source="standard:binary-expression-wrapping" />
-        <error line="72" column="121" source="standard:max-line-length" />
-        <error line="88" column="5" source="standard:class-signature" />
+        <error line="62" column="5" source="standard:class-signature" />
+        <error line="62" column="25" source="standard:class-signature" />
+        <error line="73" column="35" source="standard:binary-expression-wrapping" />
+        <error line="73" column="121" source="standard:max-line-length" />
         <error line="89" column="5" source="standard:class-signature" />
-        <error line="89" column="41" source="standard:class-signature" />
-        <error line="171" column="38" source="standard:binary-expression-wrapping" />
-        <error line="171" column="87" source="standard:argument-list-wrapping" />
-        <error line="171" column="104" source="standard:argument-list-wrapping" />
-        <error line="171" column="108" source="standard:argument-list-wrapping" />
-        <error line="171" column="121" source="standard:max-line-length" />
-        <error line="215" column="15" source="standard:wrapping" />
-        <error line="215" column="121" source="standard:max-line-length" />
+        <error line="90" column="5" source="standard:class-signature" />
+        <error line="90" column="41" source="standard:class-signature" />
+        <error line="172" column="38" source="standard:binary-expression-wrapping" />
+        <error line="172" column="87" source="standard:argument-list-wrapping" />
+        <error line="172" column="104" source="standard:argument-list-wrapping" />
+        <error line="172" column="108" source="standard:argument-list-wrapping" />
+        <error line="172" column="121" source="standard:max-line-length" />
+        <error line="216" column="15" source="standard:wrapping" />
+        <error line="216" column="121" source="standard:max-line-length" />
     </file>
     <file name="src/main/kotlin/de/drehtuer/nextalarm/domain/News.kt">
         <error line="155" column="24" source="standard:argument-list-wrapping" />

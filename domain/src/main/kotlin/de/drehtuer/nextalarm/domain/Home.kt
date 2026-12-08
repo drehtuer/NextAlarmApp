@@ -8,7 +8,8 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
-// What the screens and notifications say: openspec/specs/{home,settings,calendar-selection}-screen and notifications.
+// What the screens and notifications say: openspec/specs/home-screen/spec.md, openspec/specs/settings-screen/spec.md,
+// openspec/specs/calendar-selection-screen/spec.md and openspec/specs/notifications/spec.md.
 
 private val TIME = DateTimeFormatter.ofPattern("HH:mm", Locale.ENGLISH)
 private val TIME_WITH_SECONDS = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.ENGLISH)
