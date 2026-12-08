@@ -21,7 +21,7 @@ import java.time.Instant
 import java.time.ZoneId
 
 /**
- * The "Next alarm" and "Fail-safe warning" notifications. The wording is specified in docs/design.adoc. Whatever
+ * The "Next alarm" and "Fail-safe warning" notifications, specified in openspec/specs/notifications/spec.md. Whatever
  * changes the next alarm comes through [showNextAlarm], so this is also where the quick settings tile hears about it.
  */
 class AppNotifications(

@@ -46,10 +46,11 @@
       enabled: false,
     },
     {
-      // Antora's CLI and site generator have to be the same version, and Mermaid only matters for the same site.
-      description: 'Documentation site: Antora and Mermaid in one pull request',
+      // Antora's CLI and site generator have to be the same version; markdown-it, Mermaid and the OpenSpec CLI only
+      // serve the same documentation build.
+      description: 'Documentation tools: Antora, markdown-it, Mermaid and OpenSpec in one pull request',
       matchManagers: ['npm'],
-      groupName: 'documentation site',
+      groupName: 'documentation tools',
     },
     {
       // The shared build container (https://github.com/drehtuer/BuildContainers), pinned by digest in

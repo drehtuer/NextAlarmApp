@@ -21,7 +21,7 @@ ____
 
 The stock Android alarm clock rings whether or not you have a holiday, are on vacation, or need to get up early for a flight. NextAlarm takes its alarms from dedicated alarm calendars instead: alarms are set, moved and deleted in your calendar app, and the app rings them.
 
-*Status:* the MVP is implemented and being verified on the phone. See xref:docs/STATUS.adoc[STATUS]. The documentation is also published at https://drehtuer.github.io/NextAlarmApp/.
+*Status:* the MVP is implemented and being verified on the phone. The work still open is in link:openspec/changes/[openspec/changes]. The documentation is also published at https://drehtuer.github.io/NextAlarmApp/.
 
 == Goals
 
@@ -50,7 +50,7 @@ Planning is re-run whenever calendar data changes, so edits and sync updates are
 
 Create an event in an alarm calendar at the desired wake-up time. The event title (e.g. `Flight to Hamburg, leave at 6:15`) is shown on the alarm screen and spoken after the alarm. The description and all other event fields are ignored. Alarms ring at the event's absolute start time, so travelling doesn't move them: an event at 07:00 Berlin time rings at 01:00 local time in New York. The app shows times in the phone's time zone.
 
-Sound, vibration, snooze and the wake-up automation are configured once in the app and apply to every alarm. The alarm sound is the phone's default alarm sound, or an audio file (MP3, WAV, OGG or M4A) chosen with the Android file picker. All-day and cancelled events in the alarm calendars are ignored. Events are never merged, even if they are seconds apart.
+Sound, vibration, snooze and the wake-up automation are configured once in the app and apply to every alarm. The alarm sound is the phone's default alarm sound, one of the phone's own alarm sounds, or an audio file (MP3, WAV, OGG or M4A) chosen with the Android file picker. All-day and cancelled events in the alarm calendars are ignored. Events are never merged, even if they are seconds apart.
 
 == Requirements
 
@@ -73,21 +73,23 @@ Sound, vibration, snooze and the wake-up automation are configured once in the a
 Later, after the MVP:
 
 * [x] Quick settings tile showing the next alarm
-* [ ] Philips Hue: recall a scene from the Hue app with ramp-up, maximum brightness and a lead time for a sunrise effect
+* [ ] Philips Hue: recall a scene from the Hue app with ramp-up, maximum brightness and a lead time for a sunrise effect (link:openspec/changes/add-philips-hue/proposal.md[add-philips-hue])
 
 Signed APKs (`NextAlarm-<version>.apk`) are attached to the https://github.com/drehtuer/NextAlarmApp/releases[GitHub releases], with their SHA-256 checksums and a build provenance attestation. There is no app store distribution yet. If the app is published in one later, it will be F-Droid, so the build uses no proprietary dependencies.
 
 == Documentation
 
-* xref:docs/architecture.adoc[Architecture]: modules, planning, re-planning triggers, ringing, direct boot, data model
-* xref:docs/screens.adoc[Screens]: screens, navigation and notifications
-* xref:docs/design.adoc[Design]: colours, type, shapes, wording and states of every screen
-* xref:docs/state_machines.adoc[State machines]: planner and alarm state machines with complete transition tables
-* xref:docs/open_questions.adoc[Open questions]: points the concept leaves open, with proposed defaults
-* xref:docs/development.adoc[Development]: dev container, SDK versions, running on the phone
-* xref:docs/TODO.adoc[TODO]: the implementation steps, in order
-* xref:docs/STATUS.adoc[Status]: the implementation status of each step
+The project is specified with https://github.com/Fission-AI/OpenSpec[OpenSpec]. The specs say what the app does, with every UI string and visual value; the documents in `docs/` say how it is built and how to work on it.
+
+* xref:docs/architecture.adoc[Architecture]: modules, Android mechanisms and why, data model, testing
+* xref:docs/development.adoc[Development]: dev container, SDK versions, running on the phone, releases, the documentation site
 * xref:docs/SECURITY.adoc[Security policy]: how to report a vulnerability
+* link:openspec/specs/[Specs], one per capability:
+** Planning: link:openspec/specs/alarm-calendars/spec.md[alarm-calendars], link:openspec/specs/alarm-planning/spec.md[alarm-planning], link:openspec/specs/planning-triggers/spec.md[planning-triggers], link:openspec/specs/planner-state-machine/spec.md[planner-state-machine]
+** Ringing: link:openspec/specs/alarm-state-machine/spec.md[alarm-state-machine], link:openspec/specs/alarm-ringing/spec.md[alarm-ringing], link:openspec/specs/alarm-sound/spec.md[alarm-sound], link:openspec/specs/alarm-reliability/spec.md[alarm-reliability], link:openspec/specs/settings-storage/spec.md[settings-storage]
+** After the alarm: link:openspec/specs/wake-up-automation/spec.md[wake-up-automation], link:openspec/specs/news-feeds/spec.md[news-feeds], link:openspec/specs/weather/spec.md[weather]
+** Screens: link:openspec/specs/visual-design/spec.md[visual-design], link:openspec/specs/app-navigation/spec.md[app-navigation], link:openspec/specs/onboarding-screen/spec.md[onboarding-screen], link:openspec/specs/home-screen/spec.md[home-screen], link:openspec/specs/settings-screen/spec.md[settings-screen], link:openspec/specs/calendar-selection-screen/spec.md[calendar-selection-screen], link:openspec/specs/alarm-settings-screen/spec.md[alarm-settings-screen], link:openspec/specs/news-screen/spec.md[news-screen], link:openspec/specs/weather-screen/spec.md[weather-screen], link:openspec/specs/diagnostics-screen/spec.md[diagnostics-screen], link:openspec/specs/alarm-screen/spec.md[alarm-screen], link:openspec/specs/wake-up-screen/spec.md[wake-up-screen], link:openspec/specs/notifications/spec.md[notifications], link:openspec/specs/quick-settings-tile/spec.md[quick-settings-tile]
+* link:openspec/changes/[Changes in progress]: link:openspec/changes/add-philips-hue/proposal.md[add-philips-hue], link:openspec/changes/clarify-spec-gaps/proposal.md[clarify-spec-gaps], link:openspec/changes/verify-on-device/proposal.md[verify-on-device]
 
 == License
 

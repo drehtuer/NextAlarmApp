@@ -15,7 +15,7 @@ import java.time.Instant
 import java.time.ZoneId
 
 /**
- * Starts planning jobs and re-planning triggers through WorkManager. See docs/architecture.adoc#re-planning-triggers.
+ * Starts planning jobs and re-planning triggers through WorkManager. See openspec/specs/planning-triggers/spec.md.
  */
 class PlanningWork(
     private val workManager: WorkManager,

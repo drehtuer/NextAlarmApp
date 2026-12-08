@@ -1,6 +1,6 @@
 package de.drehtuer.nextalarm.domain
 
-/** The planner state machine. docs/state_machines.adoc is the specification. */
+/** The planner state machine. openspec/specs/planner-state-machine/spec.md is the specification. */
 sealed interface PlannerState {
     data object Unconfigured : PlannerState
     data object Planning : PlannerState

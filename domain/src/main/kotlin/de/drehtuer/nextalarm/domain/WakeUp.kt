@@ -177,7 +177,7 @@ data class WakeUpStatus(
 
 /**
  * The wake-up automation: says the title of every dismissed alarm in turn, then plays the news.
- * See docs/architecture.adoc#wake-up-automation-and-the-lock-screen.
+ * See openspec/specs/wake-up-automation/spec.md.
  *
  * Only one thing plays at a time. Several alarms share one automation, as they share the ringing:
  *
@@ -187,7 +187,7 @@ data class WakeUpStatus(
  * - A title to say while news plays stops the news, which starts again after it, so that no two voices talk at once.
  *
  * No audio plays during a call, and other audio pauses while this plays. See
- * docs/architecture.adoc#calls-and-audio-focus.
+ * openspec/specs/wake-up-automation/spec.md.
  *
  * All of this runs under a lock of its own, and the engine's is held when [startAnnouncement], [startNews] and [leave]
  * are called: [report] must therefore not call the engine directly.

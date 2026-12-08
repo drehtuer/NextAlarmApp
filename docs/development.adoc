@@ -152,7 +152,7 @@ Findings that are wrong for this project are ignored in the `sonar` block of `bu
 rather than in SonarCloud, so that the decision is reviewed with the code:
 
 * `xml:S5332` (clear-text traffic) in the manifest: it is allowed on purpose, for podcasts (see
-xref:architecture.adoc#feeds[Feeds]).
+link:../openspec/specs/news-feeds/spec.md[news-feeds]).
 * `kotlin:S7204` (no obfuscation in the release build) in `app/build.gradle.kts`: the source code is public, so
 obfuscation would hide nothing. Shrinking with R8 would be a separate decision, tested on the phone.
 
@@ -234,8 +234,10 @@ under *Settings → Code security* must stay off, as the two cannot run side by 
 
 == Documentation site
 
-The documentation is written in https://asciidoc.org/[AsciiDoc]: `README.adoc` and the pages in `docs/`. GitHub renders
-them as they are, Mermaid diagrams (`[source,mermaid]` blocks) included, and links between the pages work there too.
+The documentation is written in https://asciidoc.org/[AsciiDoc]: `README.adoc` and the pages in `docs/`. The specs and
+changes in `openspec/` are Markdown, as https://github.com/Fission-AI/OpenSpec[OpenSpec] requires (see
+<<specs-and-changes,Specs and changes>>). GitHub renders both as they are, Mermaid diagrams included, and links between
+the pages work there too.
 
 link:../.github/workflows/pages.yml[`.github/workflows/pages.yml`] builds them into the GitHub Pages site
 https://drehtuer.github.io/NextAlarmApp/ with https://antora.org/[Antora] and publishes it with every release:
@@ -244,19 +246,30 @@ also runs for a release published by hand. It can also be started by hand under 
 workflow*, for a branch or tag. On every pull request it only builds the site, so a broken page fails the pull request
 rather than the release.
 
+The specs and changes are validated by link:../.github/workflows/docs-check.yml[`docs-check.yml`]
+(`openspec validate --all --strict`) on every pull request and push to `main`, with the OpenSpec CLI of the
+https://github.com/drehtuer/BuildContainers[docs image]. That workflow is managed centrally (by ansible-github) and
+also checks that every AsciiDoc file renders without warnings. Its result is the one that counts. The CLI pinned in
+`package-lock.json` is for checking locally; Renovate updates it and the image separately, so for a short while the two
+can differ.
+
 `.github/scripts/build-docs.sh` does the build, in the same build container as the app:
 
 . It puts together the Antora component under `build/antora`: `README.adoc` becomes the start page `index.adoc` and
 the pages of `docs/` sit next to it. Links between the pages become cross-references between them; links that leave the
 documentation (to `LICENSE` or a workflow, say) go to the file on GitHub at the release's tag, so the site matches the
 release. The navigation follows the list of documents in `README.adoc`; a page missing from it is added at the end.
+. `.github/scripts/specs-to-antora.mjs` renders each spec and each change in progress (its proposal, design and tasks)
+from Markdown to HTML with markdown-it, and puts it on a page of its own (`spec-<capability>`, `change-<change>`), as
+Antora only reads AsciiDoc. Links from the AsciiDoc pages to a spec or a change become links to that page. The
+navigation lists the specs and the changes after the documents.
 . Antora (`antora-playbook.yml`) builds the site into `build/site` with its default UI. Any warning, such as a
 cross-reference to a page that does not exist, fails the build.
 . Antora does not render Mermaid, so `.github/pages/ui/js/mermaid-init.js` draws the diagrams in the browser. Mermaid is
 served from the site itself, so the site loads nothing from third parties. `.github/pages/ui/` also replaces the demo
 navigation bar of the default UI.
 
-Antora and Mermaid are pinned in `package-lock.json` and kept up to date by Renovate. Every page includes
+Antora, markdown-it, Mermaid and the OpenSpec CLI are pinned in `package-lock.json` and kept up to date by Renovate. Every page includes
 `docs/.attributes-page.adoc`, the attributes for a local render (GitHub and Antora use their own). Section IDs are
 GitHub's (`Direct boot` → `#direct-boot`), so references such as `docs/architecture.adoc#direct-boot` in the code hold
 on GitHub and on the site.
@@ -275,6 +288,33 @@ ignored by Git):
 devcontainer exec --workspace-folder . npm ci
 devcontainer exec --workspace-folder . .github/scripts/build-docs.sh
 ----
+
+== Specs and changes
+
+What the app does is specified with https://github.com/Fission-AI/OpenSpec[OpenSpec] in `openspec/`:
+
+* `openspec/specs/<capability>/spec.md`: one spec per capability, with its requirements and scenarios. They are the
+single source of truth for behaviour, wording and visual values.
+* `openspec/changes/<change>/`: the work in progress. Each change has a proposal (why and what), a design where needed
+(how, and its open questions), its tasks with checkboxes, and the deltas it makes to the specs. When it is done and
+merged, `openspec archive <change>` moves its deltas into the specs and the change into `openspec/changes/archive/`.
+* `openspec/config.yaml`: the project context and the rules for writing specs, designs and tasks.
+
+The CLI comes with `npm ci`. Useful commands:
+
+[,bash]
+----
+npx openspec list                    # changes in progress, with their task progress
+npx openspec list --specs            # the capabilities
+npx openspec show alarm-planning     # one spec
+npx openspec validate --all --strict # what CI checks
+----
+
+With Claude Code, the `openspec-propose`, `openspec-apply-change` and `openspec-archive-change` skills drive the same
+steps. They are not part of the repository: each contributor installs them once per machine, for every project, with
+`npx openspec init --tools claude --scope global` in the repository after `npm ci`. That writes the skills to
+`~/.agents/skills/` and links them into `~/.claude/skills/`; it leaves `openspec/` as it is. `npx openspec update`
+brings them up to date after a new CLI version.
 
 == Releases
 
@@ -378,7 +418,7 @@ adb shell am instrument -w de.drehtuer.nextalarm.test/androidx.test.runner.Andro
 ----
 
 The one exception to the silence is a database that fails while an alarm fires: the app then cannot know that the alarm is
-silent, and rings the bundled sound at full level. See xref:architecture.adoc#when-the-database-fails[When the database fails].
+silent, and rings the bundled sound at full level. See link:../openspec/specs/alarm-reliability/spec.md[alarm-reliability].
 
 `am instrument` force-stops the app first. That clears its registered alarms until the app next starts, when the
 recovery sweep registers them again, so open the app afterwards. Add `-e holdSeconds 15` to keep the alarm screen up for
@@ -406,7 +446,7 @@ in the alarm path. Opening the app registers it again, through the recovery swee
 its own, so it finds no sound to stop unless the sweep rang the alarm in it, and it goes by the stored state.
 
 `AccountAccessDeviceTest` checks that Android's account chooser makes a sync account visible to the app, which "Sync now"
-needs (see xref:architecture.adoc#re-planning-triggers[re-planning triggers]). It needs someone at the phone to pick the
+needs (see link:../openspec/specs/planning-triggers/spec.md[planning-triggers]). It needs someone at the phone to pick the
 account, so it only runs with the account type. It opens the app, shows the chooser and waits up to two minutes; the app
 closes when the test ends. A pick stays until the app is uninstalled.
 

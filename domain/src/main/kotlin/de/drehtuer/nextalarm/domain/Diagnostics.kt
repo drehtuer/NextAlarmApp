@@ -7,7 +7,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-// What screen 7 says, and the log it exports. The wording is specified in docs/design.adoc.
+// What screen 7 says, and the log it exports. The wording is specified in openspec/specs/diagnostics-screen/spec.md.
 
 const val NEXT_CHECK_TEXT = "When the calendar changes, and at least once a day"
 

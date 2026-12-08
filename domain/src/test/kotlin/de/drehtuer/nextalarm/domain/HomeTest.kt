@@ -7,7 +7,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-/** The examples of docs/design.adoc: "now" is Friday 6 November, 20:00. */
+/** The examples of openspec/specs/home-screen/spec.md: "now" is Friday 6 November, 20:00. */
 class HomeTest {
     private val zone = ZoneId.of("Europe/Berlin")
     private val now = Instant.parse("2026-11-06T19:00:00Z")

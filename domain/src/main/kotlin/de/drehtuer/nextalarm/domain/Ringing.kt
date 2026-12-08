@@ -84,8 +84,8 @@ interface SavedAlarmVolume {
 
 /**
  * Sets the phone's alarm stream for an alarm with a maximum volume, and puts it back afterwards. See
- * docs/architecture.adoc#ringing. Nothing here throws: an alarm that rings at the wrong volume beats one that doesn't
- * ring.
+ * openspec/specs/alarm-ringing/spec.md. Nothing here throws: an alarm that rings at the wrong volume beats one that
+ * doesn't ring.
  *
  * The user's volume is stored before the stream changes, and only if none is stored yet, so a later alarm, or one rung
  * again after a crash, doesn't take the raised level for the user's own. If storing fails, it is still known in memory, and
@@ -457,7 +457,7 @@ class FallbackSound<S>(
 
 /**
  * What all ringing alarms share while they ring: one sound, one vibration and one ring timeout. An alarm that fires
- * while another one rings joins it. See docs/architecture.adoc#ringing.
+ * while another one rings joins it. See openspec/specs/alarm-ringing/spec.md.
  *
  * Alarm snapshots can differ if the settings changed between two alarms, which is settled as follows: the sound and its
  * volume, also the level of the phone's alarm stream, stay those of the alarm that started it, the phone vibrates while any ringing alarm asks for it, and the
@@ -469,7 +469,7 @@ class FallbackSound<S>(
  * at [foregroundSettled], or after [FOREGROUND_WAIT] if that does not come, because a chance of sound beats none.
  *
  * During a call there is no sound: it stops when a call starts, and starts when the call ends, with the alarm vibrating in
- * the meantime. See docs/architecture.adoc#calls-and-audio-focus.
+ * the meantime. See openspec/specs/alarm-ringing/spec.md.
  *
  * The timeout normally ends the ringing through `AlarmEngine`. If that does not happen [HARD_STOP_MARGIN] later, the ringer
  * stops on its own, because a sound nobody can stop is worse than a stored state that is out of date.
