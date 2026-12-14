@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-26.04
     # The shared build container, the same image as .devcontainer/devcontainer.json (docs/development.adoc).
     container:
-      image: ghcr.io/drehtuer/android:latest@sha256:43f5160e306e24306d4b2f04e5741ae8ee5114ed324a940dadcba45b053db1bd
+      image: ghcr.io/drehtuer/android:latest@sha256:d946bd165998cb1a956f767209cac803480d3f8066ad2aafda46347e1f5ffb8a
     env:
       # Java takes its home directory from the user database (/home/builder), not from $HOME (/github/home), so
       # Gradle's home is named here, where setup-gradle caches it too.
