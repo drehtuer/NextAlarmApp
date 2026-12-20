@@ -3,7 +3,7 @@
   // reproduced here. See docs/development.adoc#dev-container and
   // https://github.com/drehtuer/BuildContainers. Renovate updates the digest here and in the workflows together.
   "name": "NextAlarm (Android)",
-  "image": "ghcr.io/drehtuer/android:latest@sha256:d946bd165998cb1a956f767209cac803480d3f8066ad2aafda46347e1f5ffb8a",
+  "image": "ghcr.io/drehtuer/android:latest@sha256:a41b00b17442e50f622faeda3d2f62a13bda4de1c26750aed68fe6d5c96a84c4",
   "remoteUser": "builder",
   // ~/.gradle is this repository's own volume: Gradle's lock handoff does not cross containers, so a Gradle cache
   // shared with another devcontainer blocks parallel builds. ~/.android is shared with the other repositories.
