@@ -20,7 +20,7 @@ build can be reproduced in the dev container with the same command.
 | OpenJDK 21 (`/usr/lib/jvm/java-21-openjdk-amd64`)
 
 | Android SDK platforms
-| 37.0 (the one this app compiles with), 37.1, 37.2
+| 37.0, 37.1 (the one this app compiles with), 37.2
 
 | Android build tools
 | 37.0.0 (this app), 36.0.0

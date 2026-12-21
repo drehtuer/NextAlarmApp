@@ -20,7 +20,10 @@ val releaseSigned = signingKeystore.isPresent
 
 android {
     namespace = "de.drehtuer.nextalarm"
-    compileSdk = 37
+    // Compose 1.13 needs API 37.1 to compile against.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
@@ -163,6 +166,9 @@ dependencies {
     implementation(libs.work.runtime)
     implementation(libs.kotlinx.coroutines.android)
     ksp(libs.hilt.compiler)
+    // Hilt's processor reads Kotlin metadata with the kotlin-metadata-jvm it brings, which can be older than the
+    // Kotlin compiler; it has to read the metadata version this Kotlin writes.
+    ksp(libs.kotlin.metadata.jvm)
 
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.junit4)
