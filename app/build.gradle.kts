@@ -166,9 +166,6 @@ dependencies {
     implementation(libs.work.runtime)
     implementation(libs.kotlinx.coroutines.android)
     ksp(libs.hilt.compiler)
-    // Hilt's processor reads Kotlin metadata with the kotlin-metadata-jvm it brings, which can be older than the
-    // Kotlin compiler; it has to read the metadata version this Kotlin writes.
-    ksp(libs.kotlin.metadata.jvm)
 
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.junit4)

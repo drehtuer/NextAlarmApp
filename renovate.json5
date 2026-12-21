@@ -34,6 +34,13 @@
       groupName: 'gradle-minor-and-patch',
     },
     {
+      // CodeQL only analyses Kotlin it supports and fails the build otherwise: CodeQL 2.27.7 supports Kotlin below
+      // 2.4.30. Remove this rule once a CodeQL release supports Kotlin 2.5 (see the CodeQL changelog).
+      description: 'Kotlin: hold below 2.5 until CodeQL supports it',
+      matchPackageNames: ['/^org\\.jetbrains\\.kotlin[.:]/'],
+      allowedVersions: '<2.5.0',
+    },
+    {
       description: 'GitHub Actions: all in one pull request',
       matchManagers: ['github-actions'],
       groupName: 'github-actions',
