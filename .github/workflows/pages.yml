@@ -25,7 +25,7 @@ jobs:
     # The shared build container, the same image as .devcontainer/devcontainer.json, which brings Node.js
     # (docs/development.adoc).
     container:
-      image: ghcr.io/drehtuer/android:latest@sha256:a41b00b17442e50f622faeda3d2f62a13bda4de1c26750aed68fe6d5c96a84c4
+      image: ghcr.io/drehtuer/android:latest@sha256:5be6a9aeba4483b79456083e64455f6bb4dada7f39b7cf7c92896f9fbe319ec8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
