@@ -8,7 +8,10 @@ plugins {
 
 android {
     namespace = "de.drehtuer.nextalarm.data"
-    compileSdk = 37
+    // Compose 1.13 needs API 37.1 to compile against.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     buildToolsVersion = "37.0.0"
 
     defaultConfig {

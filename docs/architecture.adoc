@@ -18,6 +18,9 @@ that a spec cannot show. Each section links the specs it implements.
 | `minSdk` / `targetSdk`
 | 37 (Android 17). No compatibility code for older versions
 
+| `compileSdk`
+| 37.1, which Compose 1.13 requires
+
 | Language
 | Kotlin
 
