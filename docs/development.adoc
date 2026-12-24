@@ -99,7 +99,7 @@ Three tools check every module, set up once in the root `build.gradle.kts`, and 
 
 * *ktlint* (the `org.jlleitschuh.gradle.ktlint` plugin) checks the formatting, with the style in `.editorconfig`.
 * *detekt* checks the Kotlin code for complexity, likely bugs and naming, with the default rules plus the overrides in
-`config/detekt/detekt.yml`. Its own copies of the formatting rules are off there, so that ktlint alone decides on
+`config/detekt/detekt.yml`. Its `detekt-formatting` plugin is not used, so that ktlint alone decides on
 formatting; the two bundle different ktlint versions and would otherwise contradict each other.
 * *Android lint* checks `app` and `data` against the platform. Warnings fail the build like errors, and `app` also lints
 the modules it depends on (`checkDependencies`). The checks that only report a newer version of a dependency, of the
