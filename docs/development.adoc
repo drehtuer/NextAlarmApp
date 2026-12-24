@@ -216,11 +216,16 @@ The JDK and the Android SDK packages come with the build container, so Renovate 
 digest; see <<updating-sdk-versions,Updating SDK versions>>.
 
 *Security floors for the build tools.* Alerts for libraries that only the build tools use (the Android Gradle plugin,
-lint, JaCoCo, KSP, Hilt) can't be fixed by a Renovate pull request, because no build file names them. `settings.gradle.kts`
-raises each of them to its first fixed version (`securityFloors`), in every configuration of every project and in the
-build scripts' classpath; none of them ships in the APK. For a new alert of this kind, add the library and its fixed
-version there and regenerate the checksums. Remove an entry once the tools require a fixed version themselves; `./gradlew
-:app:dependencies` shows a raised version as `+->+` with the reason "security floor".
+lint, JaCoCo, KSP, Hilt, ktlint) can't be fixed by a Renovate pull request, because no build file names them.
+`settings.gradle.kts` raises each of them to its first fixed version (`securityFloors`), in every configuration of every
+project and in the build scripts' classpath; none of them ships in the APK. For a new alert of this kind, add the
+library and its fixed version there and regenerate the checksums. Remove an entry once the tools require a fixed version
+themselves; `./gradlew :app:dependencies` shows a raised version as `+->+` with the reason "security floor".
+
+*npm overrides for the documentation tools.* A vulnerable package that only a dependency of these tools requires, in a
+range without the fix, is raised under `overrides` in `package.json`. Today that is `tar`, which the OpenSpec CLI brings
+in through `skills`. Remove the override once the OpenSpec CLI uses a `skills` version that requires tar 8 itself
+(`skills` 1.12.2 does).
 
 *Alerts that are not fixed in the code:*
 
