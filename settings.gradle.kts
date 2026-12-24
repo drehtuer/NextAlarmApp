@@ -19,9 +19,9 @@ rootProject.name = "NextAlarm"
 include(":app", ":data", ":domain")
 
 // Security floors for libraries that the build tools pull in, mostly through the Android Gradle plugin, lint, JaCoCo,
-// KSP and Hilt. None of them ships in the APK. Each one is raised to the first version without the advisories that
-// Dependabot reports, for every configuration of every project and for the build scripts' own classpath. A floor can
-// go once the tools that bring the library in require a fixed version themselves.
+// KSP, Hilt and ktlint. None of them ships in the APK. Each one is raised to the first version without the advisories
+// that Dependabot reports, for every configuration of every project and for the build scripts' own classpath. A floor
+// can go once the tools that bring the library in require a fixed version themselves.
 // See docs/development.adoc#dependency-updates-and-security.
 val securityFloors = mapOf(
     "com.google.guava:guava" to "33.7.2",
@@ -32,6 +32,9 @@ val securityFloors = mapOf(
     "org.jdom:jdom2" to "2.0.6.1",
     "org.apache.commons:commons-lang3" to "3.18.0",
     "org.apache.httpcomponents:httpclient" to "4.5.14",
+    // Both, as logback-classic only works with the logback-core of its own version. Brought in by ktlint.
+    "ch.qos.logback:logback-core" to "1.5.34",
+    "ch.qos.logback:logback-classic" to "1.5.34",
 )
 
 /** The numeric part of a version, "33.4.0-jre" as 33, 4, 0. */

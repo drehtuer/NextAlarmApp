@@ -8,5 +8,10 @@
     "@fission-ai/openspec": "2.3.0",
     "markdown-it": "15.0.3",
     "mermaid": "12.4.1"
+  },
+  "overrides": {
+    "skills": {
+      "tar": "8.1.7"
+    }
   }
 }
