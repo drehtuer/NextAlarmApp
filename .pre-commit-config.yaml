@@ -1,16 +1,19 @@
 ---
-# Repository hygiene checks, run by prek (https://prek.j178.dev).
+# Managed by ansible-github (lint). Changes made here are overwritten by the
+# next playbook run; change the template in roles/github_repo/templates/lint/
+# or the settings of this repository in group_vars/all/ instead.
 #
-# `repo: builtin` hooks are prek's own implementations: nothing to download
-# and nothing to pin. `prek install` sets up the git hook; CI runs the same
-# config in .github/workflows/prek.yml (`prek run --all-files` reproduces it).
+# Hooks run by prek (https://prek.j178.dev). `repo: builtin` hooks are prek's
+# own: nothing to download or pin. `prek install` sets up the git hook,
+# `prek run --all-files` checks everything.
 repos:
   - repo: builtin
     hooks:
       # Whitespace and line endings.
       - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
       - id: end-of-file-fixer
-        exclude: /schemas/.+\.json$  # Room writes these without a final newline
+        exclude: "/schemas/.+\\.json$"
       - id: mixed-line-ending
 
       # Files that break checkouts, merges or Windows clones.
@@ -42,17 +45,12 @@ repos:
       # pushes to main, where it would always fail.
       - id: no-commit-to-branch
 
-  # The GitHub Actions workflows. Unlike the builtin hooks above these are
-  # fetched, so they are pinned by commit; Renovate moves the commit and the
-  # `# frozen:` version together.
-  #
-  # actionlint: workflow syntax, expressions, and the shell in `run:` blocks.
+  # GitHub Actions workflows: actionlint checks syntax, expressions and the
+  # shell in `run:` blocks, zizmor checks security.
   - repo: https://github.com/rhysd/actionlint
     rev: 914e7df21a07ef503a81201c76d2b11c789d3fca  # frozen: v1.7.12
     hooks:
       - id: actionlint
-  # zizmor: workflow security -- unpinned actions, template injection,
-  # credentials left in .git, cache poisoning.
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
     hooks:

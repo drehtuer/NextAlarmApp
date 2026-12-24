@@ -99,7 +99,7 @@ Three tools check every module, set up once in the root `build.gradle.kts`, and 
 
 * *ktlint* (the `org.jlleitschuh.gradle.ktlint` plugin) checks the formatting, with the style in `.editorconfig`.
 * *detekt* checks the Kotlin code for complexity, likely bugs and naming, with the default rules plus the overrides in
-`config/detekt/detekt.yml`. Its own copies of the formatting rules are off there, so that ktlint alone decides on
+`config/detekt/detekt.yml`. Its `detekt-formatting` plugin is not used, so that ktlint alone decides on
 formatting; the two bundle different ktlint versions and would otherwise contradict each other.
 * *Android lint* checks `app` and `data` against the platform. Warnings fail the build like errors, and `app` also lints
 the modules it depends on (`checkDependencies`). The checks that only report a newer version of a dependency, of the
@@ -163,7 +163,7 @@ obfuscation would hide nothing. Shrinking with R8 would be a separate decision, 
 
 | Renovate updates
 | `renovate.json5`
-| Weekly pull requests for Gradle dependencies, the Gradle wrapper, GitHub Actions, the workflow linters in `.pre-commit-config.yaml` and the build container, opened early on Monday. A release is only proposed after 14 days, except for the build container, which is our own image. Minor and patch updates of Gradle dependencies come in one pull request, the actions in another, and a new build container digest in a third, which moves the dev container and all workflows at once. The Dependency Dashboard issue lists everything that is waiting. Runs from the https://github.com/apps/renovate[Renovate app].
+| Weekly pull requests for Gradle dependencies, the Gradle wrapper, GitHub Actions and the build container, opened early on Monday. A release is only proposed after 14 days, except for the build container, which is our own image. Minor and patch updates of Gradle dependencies come in one pull request, the actions in another, and a new build container digest in a third, which moves the dev container and all workflows at once. The Dependency Dashboard issue lists everything that is waiting. The hooks in `.pre-commit-config.yaml` are kept by ansible-github instead. Runs from the https://github.com/apps/renovate[Renovate app].
 
 | Dependabot alerts and security updates
 | Repository settings
